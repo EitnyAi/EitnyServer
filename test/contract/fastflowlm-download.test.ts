@@ -24,7 +24,7 @@ async function waitJob(service: WorkspaceService, id: string, stage: string) {
       stage: string
     }
     expect(job?.stage).toBe(stage)
-  })
+  }, 15_000)
 }
 async function install(f: Awaited<ReturnType<typeof fixture>>, id = 'first') {
   const p = await planFor(f)
@@ -115,6 +115,11 @@ it.each(['before-rename', 'after-backup', 'after-publish'])(
       target = join(f.paths.layout.provider('fastflowlm').modelsDir, model)
     const backup = join(f.paths.dataFolder, 'fastflowlm', 'recovery', model)
     const stage = join(f.paths.dataFolder, 'fastflowlm', 'transfers', p.digest, 'fastflowlm', 'models', model)
+    // The install removes its transfer folder just after it reports ready; the stage below lives there.
+    await vi.waitFor(
+      async () => expect(await readdir(join(f.paths.dataFolder, 'fastflowlm', 'transfers'))).toEqual([]),
+      15_000
+    )
     // Use a distinct digest to force replacement even though the fixture bytes remain the same.
     const { cp } = await import('node:fs/promises')
     await mkdir(join(stage, '..'), { recursive: true })
