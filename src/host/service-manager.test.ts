@@ -25,7 +25,7 @@ describe('systemd', () => {
   it('renders a user unit', () => {
     expect(systemdUnit(o)).toMatchInlineSnapshot(`
       "[Unit]
-      Description=Atomic Chat server (atc)
+      Description=EitnyChat server (atc)
       After=network-online.target
       Wants=network-online.target
 
@@ -66,7 +66,7 @@ describe('launchd', () => {
       <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
       <plist version="1.0">
       <dict>
-        <key>Label</key><string>ai.atomic.atc</string>
+        <key>Label</key><string>ai.eitny.atc</string>
         <key>ProgramArguments</key>
         <array>
           <string>/usr/local/bin/atc</string>
@@ -99,7 +99,7 @@ describe('Task Scheduler', () => {
       .toMatchInlineSnapshot(`
         "<?xml version="1.0" encoding="UTF-16"?>
         <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-          <RegistrationInfo><Description>Atomic Chat server (atc)</Description></RegistrationInfo>
+          <RegistrationInfo><Description>EitnyChat server (atc)</Description></RegistrationInfo>
           <Triggers>
             <LogonTrigger>
               <Enabled>true</Enabled>
@@ -176,8 +176,8 @@ describe('where each platform keeps the definition', () => {
   it.each([
     ['linux', false, '/home/u/.config/systemd/user/atc.service'],
     ['linux', true, '/etc/systemd/system/atc.service'],
-    ['darwin', false, '/home/u/Library/LaunchAgents/ai.atomic.atc.plist'],
-    ['darwin', true, '/Library/LaunchDaemons/ai.atomic.atc.plist'],
+    ['darwin', false, '/home/u/Library/LaunchAgents/ai.eitny.atc.plist'],
+    ['darwin', true, '/Library/LaunchDaemons/ai.eitny.atc.plist'],
     ['win32', false, 'schtasks:atc'],
   ] as const)('%s system=%s → %s', (platform, system, path) => {
     expect(servicePathFor(platform, { name: 'atc', system }, '/home/u')).toBe(path)

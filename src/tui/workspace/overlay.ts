@@ -116,7 +116,7 @@ export function drawOverlay(c: Canvas, s: WorkspaceState, focus: string, seconds
     button(c, 'close', x + 16, y + h - 3, 'Done', 'Return to composer', focus)
     return
   } else if (s.overlay === 'workspace') {
-    put(2, 'Atomic Server', COLORS.accent)
+    put(2, 'Eitny Server', COLORS.accent)
     put(4, 'Manage the server, then connect your apps and agents.', COLORS.muted)
     b('hosting', 6, 'Open Server', 'Open API controls and connections.')
   } else if (s.overlay === 'credential') {
@@ -166,11 +166,11 @@ export function drawOverlay(c: Canvas, s: WorkspaceState, focus: string, seconds
     b('choose-goal', 10, 'Set up a service', 'Prepare an engine and model for your clients.')
   } else if (s.overlay === 'agent') {
     put(2, `Use with ${coreAgent(s.agent)?.name ?? s.agent}`, COLORS.accent)
-    put(4, 'Atomic Server provides the model for this session.', COLORS.muted)
+    put(4, 'Eitny Server provides the model for this session.', COLORS.muted)
     b('agent-model', 6, `Model: ${s.agentModel}`, 'Choose the next available model.')
     put(8, 'Launch switches this terminal to the agent. Exit it to return.', COLORS.muted)
     put(10, 'Uses this host’s agent configuration.', COLORS.muted)
-    b('launch-agent', h - 3, 'Launch and switch', 'Open the agent with Atomic Server as its model provider.')
+    b('launch-agent', h - 3, 'Launch and switch', 'Open the agent with Eitny Server as its model provider.')
     button(c, 'close', x + 25, y + h - 3, 'Cancel', 'Return to Server.', focus)
     return
   } else if (s.overlay === 'command') {

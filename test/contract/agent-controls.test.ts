@@ -99,7 +99,7 @@ describe('agent and scripted workspace commands', () => {
       .split('\n')
       .map((line) => JSON.parse(line))
     expect(replies.find((r) => r.id === 1)).toMatchObject({
-      result: { serverInfo: { name: 'atomic-server' } },
+      result: { serverInfo: { name: 'eitny-server' } },
     })
     expect(
       replies.find((r) => r.id === 2).result.tools.some((tool: { name: string }) => tool.name === 'api_start')

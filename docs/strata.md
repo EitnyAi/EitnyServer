@@ -1,4 +1,4 @@
-# Strata on Atomic Server
+# Strata on Eitny Server
 
 Install the engine on the server and browse the pinned model variants before choosing one.
 

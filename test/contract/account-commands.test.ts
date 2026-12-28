@@ -12,7 +12,7 @@ describe('account commands without a server that runs them', () => {
     t = testRun({ io: { fetch: new FakeAccountBackend().fetch } })
     t.io.env['ATC_ACCOUNT_ENABLED'] = 'true'
     expect(await t.run(['account'])).toBe(2)
-    expect(t.io.err.join('')).toContain('Enable the web admin to use the Atomic Chat account.')
+    expect(t.io.err.join('')).toContain('Enable the web admin to use the EitnyChat account.')
     expect(await t.run(['remote', 'share', 'maybe'])).toBe(2)
   })
 })

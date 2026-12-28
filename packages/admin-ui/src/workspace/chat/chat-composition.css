@@ -31,7 +31,7 @@
   padding: 18px 14px 12px;
 }
 .desktop-main .chat-enhanced .composer:has(> .composer-input > textarea:focus-visible) {
-  outline: 2px solid var(--atomic-focus-ring);
+  outline: 2px solid var(--eitny-focus-ring);
   outline-offset: 2px;
 }
 .desktop-main .chat-enhanced .composer > .composer-input > textarea {
@@ -93,8 +93,8 @@
 }
 .desktop-main .chat-enhanced .send-button,
 .desktop-main .chat-enhanced .composer-send .ew-button {
-  background: var(--atomic-accent);
-  color: var(--atomic-on-accent);
+  background: var(--eitny-accent);
+  color: var(--eitny-on-accent);
 }
 .chat-enhanced .composer-readiness {
   color: var(--ew-text);

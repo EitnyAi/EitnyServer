@@ -18,7 +18,6 @@ import type { CoreLink, DaemonDescription, OutdatedOwner } from '../../core-link
 import { downloadLine, statusDownloads } from './status-downloads.js'
 import type { StatusDownload } from './status-downloads.js'
 import { formatDuration } from '../../output/index.js'
-import { TELEMETRY_NOTICE, takeTelemetryNotice } from '../../telemetry/index.js'
 import { rebootLines, reloginLines } from '../../workspace-view/index.js'
 import { runServerInPlace } from './daemon.js'
 
@@ -105,12 +104,6 @@ async function startInForeground(values: Record<string, unknown>, ctx: CommandCo
     await stopOutdatedOwner({ paths: ctx.paths, owner: found.owner, force: false, kill: false, now: ctx.now })
   }
   return runServerInPlace(values, ctx, 'foreground')
-}
-
-/** Once per data folder, on stderr: reports go out by default, and how to turn them off. */
-async function noticeTelemetry(ctx: CommandContext): Promise<void> {
-  if (await takeTelemetryNotice({ config: await ctx.config(), paths: ctx.paths, env: ctx.io.env }))
-    ctx.out.note(TELEMETRY_NOTICE)
 }
 
 /** Stop whatever owns the folder; `stopped: false` when nothing ran. Prints nothing. */
@@ -207,7 +200,6 @@ export const startCommand = defineCommand({
     const s = await startServer(ctx, args)
     const apiAutoStart = (await ctx.config()).values.api.autoStart
     ctx.out.result(s, () => printStarted(ctx, s, apiAutoStart))
-    if (s.started) await noticeTelemetry(ctx)
     return 0
   },
 })

@@ -63,7 +63,7 @@ export function pickerRows(s: WorkspaceState): PickerRow[] {
   return [
     ...rows,
     { id: 'choose-engine', title: 'Inference engine', detail: 'Choose the engine used for local models' },
-    { id: 'install-models', title: 'Get more models', detail: 'Browse Atomic Chat’s catalog' },
+    { id: 'install-models', title: 'Get more models', detail: 'Browse EitnyChat’s catalog' },
     { id: 'endpoint', title: 'Connect an endpoint', detail: 'Use another OpenAI-compatible provider' },
   ]
 }

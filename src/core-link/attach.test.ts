@@ -68,7 +68,7 @@ describe('attachCore and a foreign core', () => {
       })
     ).rejects.toMatchObject({
       code: 'ATC_DAEMON_FOREIGN',
-      message: 'The data folder is owned by a core that is not Atomic Server.',
+      message: 'The data folder is owned by a core that is not Eitny Server.',
       details: `pid ${process.pid}, core 0.0.1 — probably \`atomic-chat-core\`'s own CLI`,
       hint: 'stop it (`atomic-chat-core shutdown`) or use a separate --data-folder',
     })

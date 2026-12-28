@@ -59,8 +59,8 @@ export function AddDeviceDialog({
       >
         <h2 id={title}>Add a device</h2>
         <p className="add-device-intro">
-          In Atomic Chat on your phone or another computer, open Account → Remote models, then scan this code
-          or type it. On a computer you can paste the link instead.
+          In EitnyChat on your phone or another computer, open Account → Remote models, then scan this code or
+          type it. On a computer you can paste the link instead.
         </p>
         {/* A scanner needs dark modules on a light ground in either theme. */}
         <div className={`add-device-qr${expired ? ' expired' : ''}`}>

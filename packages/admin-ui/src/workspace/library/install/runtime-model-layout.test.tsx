@@ -30,7 +30,7 @@ it('shows one FLM variant without a selector, preserves unknown capabilities and
   expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   expect(screen.getByText('qwen-npu2')).toBeInTheDocument()
   expect(screen.getByText('Recommended')).toBeInTheDocument()
-  expect(screen.getAllByText(/not verified by Atomic Chat/)).toHaveLength(1)
+  expect(screen.getAllByText(/not verified by EitnyChat/)).toHaveLength(1)
   expect(screen.getByText('Unknown')).toBeInTheDocument()
   expect(screen.getByText('Not supported')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Download', exact: true })).toBeEnabled()

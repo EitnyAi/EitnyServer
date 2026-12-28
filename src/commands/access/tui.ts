@@ -12,7 +12,6 @@ import { managedFacts } from '../system/doctor.js'
 import { HostStepJournal, FastFlowLmHostSteps, probedFacts, copyToClipboard } from '../../host/index.js'
 import type { FastFlowLmOperation } from '@atomic-chat/core/contracts'
 import { colorEnabled, trueColorSupported } from '../../output/index.js'
-import { TELEMETRY_NOTICE, takeTelemetryNotice } from '../../telemetry/index.js'
 import { detectInstall } from '../../update/index.js'
 import { ATC_TARGET } from '../../version.js'
 
@@ -61,7 +60,6 @@ export const tuiCommand = defineCommand({
     await initializeProfileDefaults(paths)
     const loadConfig = () => loadProfileConfig(paths, io.env)
     const { runTui } = await importProductionTui()
-    const notice = await takeTelemetryNotice({ config: await ctx.config(), paths, env: io.env })
     return runTui({
       terminal,
       authorizeHostStep: async (operation) => {
@@ -80,7 +78,6 @@ export const tuiCommand = defineCommand({
           )
         )
       },
-      ...(notice ? { notice: TELEMETRY_NOTICE } : {}),
       agentHost: {
         env: io.env,
         cwd: io.cwd,

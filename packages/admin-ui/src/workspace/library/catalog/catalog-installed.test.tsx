@@ -107,12 +107,12 @@ it('keeps imported GGUF and MLX models discoverable under their actual format an
 })
 
 it.each(['null', '{}'])('renders model likes safely when storage contains %s', async (value) => {
-  localStorage.setItem('atomic-server-model-likes', value)
+  localStorage.setItem('eitny-server-model-likes', value)
   const { workspace } = workspaceFixture({ 'models.installed': [], 'artifacts.list': [] })
   render(<Browse workspace={workspace} catalog={[{ id: 'test', name: 'Test' }]} />)
   await userEvent.click(screen.getByRole('button', { name: 'Like Test' }))
   expect(screen.getByRole('button', { name: 'Like Test' })).toHaveAttribute('aria-pressed', 'true')
-  expect(JSON.parse(localStorage.getItem('atomic-server-model-likes')!)).toEqual(['test'])
+  expect(JSON.parse(localStorage.getItem('eitny-server-model-likes')!)).toEqual(['test'])
 })
 
 it('loads an image by job ID and retries a failed load without offering chat-only controls', async () => {

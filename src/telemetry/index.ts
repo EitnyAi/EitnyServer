@@ -1,4 +1,4 @@
-/** Error reports: what the core is told, atc's own reports beside the core's, and the one-time notice. */
+/** Error reports: what the core is told, and atc's own reports beside the core's. */
 export * from './notice.js'
 export { AtcErrorReporter, createAtcReporter } from './reporter.js'
 export type { AtcReporterInput } from './reporter.js'

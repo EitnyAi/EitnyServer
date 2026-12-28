@@ -1,6 +1,11 @@
-# Atomic Server
+<img src="assets/logo.svg" alt="Eitny Server logo" width="112">
 
-Atomic Server provides a web interface and terminal UI for the same local inference server. Both
+# Eitny Server
+
+> A fork of [Atomic Server](https://github.com/AtomicBot-ai/atomic-server), renamed and adapted for Eitny. The authors' copyright and licence stay as they are;
+> the Atomic Server team does not support this version. Accounts and error reports, which go to the original team's services, are off by default.
+
+Eitny Server provides a web interface and terminal UI for the same local inference server. Both
 support keyboard and mouse controls and share onboarding, downloads, models, and server status.
 The executable is named **`atc`**.
 
@@ -10,11 +15,11 @@ model selection. If an engine is already installed, unfinished onboarding starts
 Completed onboarding resumes the workspace in either interface.
 
 This repository continues the terminal work built on
-[`atomic-chat-cli`](https://github.com/AtomicBot-ai/atomic-chat-cli). Build from source with Bun and Node 22:
+[`atomic-chat-cli`](https://github.com/EitnyAi/EitnyCLI). Build from source with Bun and Node 22:
 
 ```sh
-git clone https://github.com/AtomicBot-ai/atomic-server.git
-cd atomic-server
+git clone https://github.com/EitnyAi/EitnyServer.git
+cd EitnyServer
 bun install --frozen-lockfile
 npm run build:ui
 npm run embed:ui
@@ -28,12 +33,12 @@ and the background server continue. **Ctrl+K** shows shortcuts.
 
 ## Server foundation
 
-**Atomic Server** keeps models on a machine — Linux, Windows or macOS, usually a headless server — and
+**Eitny Server** keeps models on a machine — Linux, Windows or macOS, usually a headless server — and
 serves them over an OpenAI-compatible API on `http://127.0.0.1:1339/v1`. Its command is **`atc`**. It
-embeds [`atomic-chat-core`](https://github.com/AtomicBot-ai/atomic-chat-core) as a library and ships as
+embeds [`atomic-chat-core`](https://github.com/EitnyAi/EitnyCore) as a library and ships as
 one binary per platform, with no engine inside: engines are installed on demand, and the core picks the
 build for the hardware. The same server has a web admin on `127.0.0.1:1338` and a terminal UI (bare `atc`)
-for people who would rather not type commands. Atomic Server and the Atomic Chat desktop app are separate
+for people who would rather not type commands. Eitny Server and the EitnyChat desktop app are separate
 products for different audiences: they share the core (and the core's per-user managed-runtime root) and
 nothing else. The words used everywhere — server, engine, engine build, model, run, unload — are defined
 in [`docs/concepts.md`](docs/concepts.md).
@@ -47,12 +52,12 @@ in [`docs/concepts.md`](docs/concepts.md).
 
 ## Supported engines
 
-Atomic Server supports these engines through its embedded core. Availability depends on the operating
+Eitny Server supports these engines through its embedded core. Availability depends on the operating
 system, hardware and compatible builds; `atc engines list` shows what is available on your machine.
 
 - **llama.cpp** (`llamacpp-upstream`) — GGUF models on CPU or GPU.
 - **llama.cpp TurboQuant** (`llamacpp`) — the TurboQuant variant of llama.cpp for GGUF models.
-- **Atomic Prism** (`atomic-prism`) — the PrismML-based engine for GGUF models, including models that
+- **Eitny Prism** (`atomic-prism`) — the PrismML-based engine for GGUF models, including models that
   require Prism.
 - **MLX** (`mlx`) — MLX models on Apple Silicon Macs.
 - **vLLM** (`vllm`), **SGLang** (`sglang`) and **TensorRT-LLM** (`tensorrt-llm`) — Hugging Face
@@ -62,7 +67,7 @@ system, hardware and compatible builds; `atc engines list` shows what is availab
 - **LiteRT-LM** (`litert-lm`) — Google's `.litertlm` models on supported CPU, GPU or Intel NPU
   accelerators; see [LiteRT-LM](#litert-lm) for platforms and setup.
 - **Strata** (`strata`) runs pinned Qwen and DeepSeek variants on compatible GPU bundles. See
-  [Strata on Atomic Server](docs/strata.md) for installation and recovery.
+  [Strata on Eitny Server](docs/strata.md) for installation and recovery.
 - **stable-diffusion.cpp** (`sd-cpp`) — image generation.
 - **audio.cpp** (`audio-cpp`) — speech, music and sound effects; see
   [Audio generation](#audio-generation).
@@ -72,55 +77,26 @@ the web admin or terminal UI; the core selects a compatible build for your hardw
 
 ## Quick start on a server
 
+There is no Eitny release yet, so these installers have nothing to download: build from source as shown at the
+top. They will work from the first release published in this repository.
+
 ```sh
-curl -fsSL https://github.com/AtomicBot-ai/atomic-server/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/EitnyAi/EitnyServer/releases/latest/download/install.sh | sh
 ```
 
-On Windows, in PowerShell: `irm https://github.com/AtomicBot-ai/atomic-server/releases/latest/download/install.ps1 | iex`.
+On Windows, in PowerShell: `irm https://github.com/EitnyAi/EitnyServer/releases/latest/download/install.ps1 | iex`.
 
 The installer downloads the release's `SHA256SUMS`, picks the binary for this machine — the CPU, musl on
 Alpine, a baseline build for x64 CPUs without AVX2, arm64 under Rosetta — verifies it (and refuses when it
 cannot), puts it in `~/.local/bin/atc` (`%LOCALAPPDATA%\atc\atc.exe` on Windows) and adds that directory to
 `PATH`. `ATC_INSTALL_DIR`, `ATC_VERSION` (a tag, e.g. `v0.1.0`), `ATC_NO_PATH=1` and `ATC_REPO` override the
-defaults. The macOS and Windows binaries are signed (Developer ID with notarisation, Authenticode), and every
-binary carries a build provenance attestation (`gh attestation verify atc-… -R AtomicBot-ai/atomic-server`).
+defaults.
 
 ### Linux packages
 
-On Debian, Ubuntu, Fedora, RHEL-compatible systems and Arch, `atc` also comes as a package, and the package
-manager then updates it with the rest of the system. A package carries the same binary as the release (on
-x86-64 the baseline build, so it runs on any x86-64 CPU) and the shell completions. The repository and the
-rpm packages are signed with the Atomic Chat packages key in
-[`packaging/atomic-chat.asc`](packaging/atomic-chat.asc), fingerprint
-`1047 F119 58C6 442D D472  E497 E4C3 D361 FB7F F123`.
-
-Debian, Ubuntu (x86-64, arm64):
-
-<!-- install:apt -->
-
-```sh
-curl -fsSL https://atc-packages.fsn1.your-objectstorage.com/atomic-chat.gpg | sudo tee /usr/share/keyrings/atomic-chat.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/atomic-chat.gpg] https://atc-packages.fsn1.your-objectstorage.com/deb stable main" \
-  | sudo tee /etc/apt/sources.list.d/atomic-chat.list
-sudo apt update && sudo apt install atc
-```
-
-Fedora, RHEL, Rocky, Alma (x86-64, aarch64):
-
-<!-- install:dnf -->
-
-```sh
-sudo curl -fsSL -o /etc/yum.repos.d/atomic-chat.repo https://atc-packages.fsn1.your-objectstorage.com/rpm/atc.repo
-sudo dnf install atc
-```
-
-Arch Linux: `yay -S atc-bin`, or any other AUR helper.
-
-Updates come with `sudo apt upgrade`, `sudo dnf upgrade` or `yay -Syu`; `atc update` refuses on a packaged
-install and names the command to use. After an upgrade, `atc restart` (or `atc service restart`) moves a
-running server onto the new binary. `sudo apt remove atc`, `sudo dnf remove atc` or `sudo pacman -R atc-bin`
-removes it and leaves the data folder. The repository keeps the last ten releases; older ones are on the
-[releases page](https://github.com/AtomicBot-ai/atomic-server/releases) as `.deb` and `.rpm` files.
+None are published for Eitny. The packaging scripts and workflows are kept, but they need a package
+repository and a signing key of your own: `packaging/atomic-chat.asc` is the public key of the original
+project, and its apt, dnf and AUR packages install the original Atomic Server, not this version.
 
 ```sh
 atc                  # on a terminal: the terminal UI — choose an engine, then a model
@@ -128,7 +104,7 @@ atc service install  # keep the server running: systemd, launchd or a scheduled 
 atc status           # pid, versions, API endpoint, running models, admin URL   (--json for one document)
 atc api start        # the OpenAI-compatible API; every client needs a key from atc/client-keys.json
 atc admin            # prints http://127.0.0.1:1338/#token=… and opens a browser
-atc update           # the next release, checked against SHA256SUMS and the signature (packages: apt/dnf/yay)
+atc update           # the next release, checked against SHA256SUMS and the signature
 atc doctor           # versions, data folder, config, ports 1339/1338, PATH, GPU driver
 ```
 
@@ -228,7 +204,7 @@ does:
 ```bash
 atc engines install foundry-local                    # the build, then every accelerator it can prepare
 atc engines accelerators foundry-local [--refresh]   # what the library found, prepared or not
-atc models search gemma --engine foundry-local       # Atomic Chat's list, then Microsoft's catalog
+atc models search gemma --engine foundry-local       # EitnyChat's list, then Microsoft's catalog
 atc models pull gemma-4-e2b-it --engine foundry-local [--device npu|gpu|cpu]
 atc models pull --cancel <request-id> --engine foundry-local
 atc run gemma-4-e2b-it-openvino-npu                  # a downloaded variant loads with foundry-local
@@ -237,7 +213,7 @@ atc models rm gemma-4-e2b-it-openvino-npu            # unloaded first, then its 
 
 Without `--device` the pull takes the NPU variant, then GPU, then CPU, among those that run here or will
 once prepared, and downloads only one the core says runs (`ok`). Files come with sizes and sha256 from
-Atomic Chat's list; a Microsoft catalog model is marked unverified. A download runs in the server into
+EitnyChat's list; a Microsoft catalog model is marked unverified. A download runs in the server into
 `<data>/foundry-local/models/<variant>/`, continues across an expired Azure link, and writes `model.yml`
 last. The list is cached for an hour; `ATC_FOUNDRY_LOCAL_MODELS_URL` names another one.
 
@@ -255,8 +231,8 @@ atc engines install litert-lm [--no-accelerators]    # the build, then openvino 
 atc engines accelerators litert-lm [--refresh]       # the NPU generation and openvino, prepared or not
 atc engines accelerators litert-lm --prepare         # download openvino (about 85 MB) through atc's proxy
 atc engines status litert-lm                         # the active build
-atc models catalog --engine litert-lm                # Atomic Chat's list only
-atc models search gemma --engine litert-lm           # Atomic Chat's list, then Hugging Face's
+atc models catalog --engine litert-lm                # EitnyChat's list only
+atc models search gemma --engine litert-lm           # EitnyChat's list, then Hugging Face's
 atc models pull gemma-4-e4b --engine litert-lm [--backend npu|gpu|cpu]
 atc models pull --cancel <request-id> --engine litert-lm
 atc run gemma-4-e4b-gpu --engine litert-lm           # a downloaded variant loads with litert-lm
@@ -264,9 +240,9 @@ atc models rm gemma-4-e4b-gpu                        # unloaded first, then its 
 ```
 
 Without `--backend` the pull takes the NPU variant, then GPU, then CPU, among those that run here or will
-once prepared, and downloads only one the core says runs (`ok`). Atomic Chat's list pins each file to a
+once prepared, and downloads only one the core says runs (`ok`). EitnyChat's list pins each file to a
 commit with its size and sha256; Hugging Face models (conf's organisations, tag `litert-lm`) come after,
-marked not verified by Atomic Chat, with variants read from their file names (`-gpu`, `_intel_LNL`, …)
+marked not verified by EitnyChat, with variants read from their file names (`-gpu`, `_intel_LNL`, …)
 and sha256 from the Hub's LFS metadata. A gated model needs `HF_TOKEN` in the server's environment and
 its terms accepted on Hugging Face; the token goes to Hugging Face's own host, never to the CDN a
 download is redirected to. A download runs in the server into `<data>/litert-lm/models/<variant>/`,
@@ -357,18 +333,15 @@ migrated (version 2 dropped the `serve.*` keys along with the `serve` command; v
 
 ## Privacy
 
-The server sends anonymous crash and error reports to Atomic Chat's error tracker: the error, the
-versions and the platform — never prompts, replies, file paths, keys or personal data (the core scrubs
-them before anything leaves). Reports are on by default, and the first `atc start` or terminal UI says
-so once. Turn them off with any of:
+Nothing is reported by default. The core library this server is built on can send anonymous crash and
+error reports, but they go to its original authors (Atomic Chat), not to Eitny, so the setting is off here.
+To help them, turn it on; prompts, replies, file paths, keys and personal data are never part of a report:
 
 ```sh
-atc config set telemetry.enabled false     # applies to the running server at once
+atc config set telemetry.enabled true      # applies to the running server at once
 ```
 
-```sh
-export DO_NOT_TRACK=1                      # or ATC_TELEMETRY_ENABLED=false, for services and containers
-```
+`DO_NOT_TRACK=1` keeps reports off whatever the config says.
 
 ## The web admin
 
@@ -408,7 +381,7 @@ To develop against a local core checkout, build it there (`npm run build`), run 
 the pinned version back. `node dist/bin.js …` runs the CLI from source after `npm run build`; `npm run dev` in
 `packages/admin-ui` runs the SPA against a server started with `atc admin --no-open`.
 
-Note: the core's own CLI defaults its public API to port 6767; new Atomic Server profiles use 1339, and Atomic Chat uses 1337. Existing server profiles keep their previous port, including 1337 when they used the old default.
+Note: the core's own CLI defaults its public API to port 6767; new Eitny Server profiles use 1339, and EitnyChat uses 1337. Existing server profiles keep their previous port, including 1337 when they used the old default.
 
 ## Documentation
 
@@ -426,7 +399,7 @@ Note: the core's own CLI defaults its public API to port 6767; new Atomic Server
 ## License
 
 Apache-2.0 ([`LICENSE`](LICENSE)). The web admin includes files from
-[Atomic Chat](https://github.com/AtomicBot-ai/Atomic-Chat), also Apache-2.0; the attribution is in
+[EitnyChat](https://github.com/EitnyAi/EitnyChat), also Apache-2.0; the attribution is in
 [`NOTICE`](NOTICE). The binary bundles third-party packages, listed with their licenses in
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (`npm run notices` regenerates it; CI checks it is
 current and that every license is on the policy in `scripts/licenses.mjs`).

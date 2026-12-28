@@ -1,7 +1,7 @@
 // Lifted from Atomic-Chat/web-app/src/services/foundry-local/curated.ts @ 7cd5613aa; adapted: the cache is a file in the data folder instead of IndexedDB, the list's URL comes from `ATC_FOUNDRY_LOCAL_MODELS_URL` (a `file://` is read from disk), and the device and execution-provider lists come from `@atomic-chat/core/contracts`.
 /**
  * Foundry Local's curated model list — `atomic-chat-conf/models/foundry-local-models.json` (spec
- * `foundry-local-server`, "Поиск моделей Foundry Local"): the models Atomic Chat checked (every file
+ * `foundry-local-server`, "Поиск моделей Foundry Local"): the models EitnyChat checked (every file
  * with its size and sha256), the resolver that turns a variant's Azure ML asset into a short-lived link,
  * and the Microsoft catalog shown after them. Fetched at most once an hour and cached on disk; when conf
  * cannot be read the last accepted copy is used, else conf's first release bundled here. Parsing is

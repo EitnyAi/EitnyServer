@@ -1,19 +1,19 @@
 .desktop-workspace {
-  --ew-bg: var(--atomic-ground);
-  --ew-panel: var(--atomic-surface);
-  --ew-raised: var(--atomic-header);
-  --ew-line: var(--atomic-line);
-  --ew-muted: var(--atomic-muted);
-  --ew-text: var(--atomic-text);
-  --ew-teal: var(--atomic-accent);
+  --ew-bg: var(--eitny-ground);
+  --ew-panel: var(--eitny-surface);
+  --ew-raised: var(--eitny-header);
+  --ew-line: var(--eitny-line);
+  --ew-muted: var(--eitny-muted);
+  --ew-text: var(--eitny-text);
+  --ew-teal: var(--eitny-accent);
   background: var(--ew-bg);
 }
 .desktop-workspace .desktop-rail {
   background: var(--ew-bg);
 }
 .desktop-workspace .desktop-sidebar {
-  background: var(--atomic-header);
-  border-color: var(--atomic-nav-edge);
+  background: var(--eitny-header);
+  border-color: var(--eitny-nav-edge);
 }
 .desktop-workspace .sidebar-sections button {
   color: var(--ew-text);
@@ -21,74 +21,74 @@
 .desktop-workspace .sidebar-sections button.active,
 .desktop-workspace .sidebar-sections button:hover,
 .desktop-workspace .sidebar-agents button:hover {
-  background: var(--atomic-focus);
-  color: var(--atomic-accent);
+  background: var(--eitny-focus);
+  color: var(--eitny-accent);
 }
 .desktop-workspace .rail-item {
-  color: var(--atomic-muted);
-  background: var(--atomic-nav-button);
-  border-color: var(--atomic-nav-edge);
+  color: var(--eitny-muted);
+  background: var(--eitny-nav-button);
+  border-color: var(--eitny-nav-edge);
 }
 .desktop-workspace .rail-item.active,
 .desktop-workspace .rail-item:hover {
-  background: var(--atomic-focus);
-  color: var(--atomic-accent);
-  border-color: var(--atomic-accent);
+  background: var(--eitny-focus);
+  color: var(--eitny-accent);
+  border-color: var(--eitny-accent);
 }
 .desktop-workspace .ew-button {
-  background: var(--atomic-header);
-  border-color: var(--atomic-nav-edge);
-  color: var(--atomic-text);
+  background: var(--eitny-header);
+  border-color: var(--eitny-nav-edge);
+  color: var(--eitny-text);
 }
 .desktop-workspace .ew-button.primary {
-  background: var(--atomic-accent);
-  border-color: var(--atomic-accent);
-  color: var(--atomic-on-accent);
+  background: var(--eitny-accent);
+  border-color: var(--eitny-accent);
+  color: var(--eitny-on-accent);
 }
 .desktop-workspace .ew-button.primary:hover:not(:disabled) {
-  background: var(--atomic-green);
-  border-color: var(--atomic-green);
+  background: var(--eitny-green);
+  border-color: var(--eitny-green);
 }
 .desktop-workspace .workspace-brand {
-  color: var(--atomic-text);
+  color: var(--eitny-text);
 }
 .desktop-workspace .floating-downloads {
-  background: var(--atomic-surface);
-  border-color: var(--atomic-nav-edge);
-  color: var(--atomic-text);
+  background: var(--eitny-surface);
+  border-color: var(--eitny-nav-edge);
+  color: var(--eitny-text);
 }
 .desktop-workspace .floating-downloads progress {
-  accent-color: var(--atomic-accent);
+  accent-color: var(--eitny-accent);
 }
 .desktop-workspace .floating-downloads .download-count {
-  color: var(--atomic-text);
-  background: var(--atomic-focus);
-  border-color: var(--atomic-nav-edge);
+  color: var(--eitny-text);
+  background: var(--eitny-focus);
+  border-color: var(--eitny-nav-edge);
 }
 .desktop-workspace .state-ready,
 .desktop-workspace .state-busy {
-  color: var(--atomic-status-running);
+  color: var(--eitny-status-running);
 }
 .desktop-workspace .state-starting {
-  color: var(--atomic-status-starting);
+  color: var(--eitny-status-starting);
 }
 .desktop-workspace .state-stopped {
-  color: var(--atomic-status-stopped);
+  color: var(--eitny-status-stopped);
 }
 .desktop-workspace .state-error,
 .desktop-workspace .state-overloaded {
-  color: var(--atomic-status-error);
+  color: var(--eitny-status-error);
 }
 
 .desktop-workspace .ew-error,
 .desktop-workspace .ew-button.danger {
-  color: var(--atomic-status-error);
+  color: var(--eitny-status-error);
 }
 .desktop-workspace .ew-muted,
 .desktop-workspace .ew-empty {
-  color: var(--atomic-muted);
+  color: var(--eitny-muted);
 }
 html:not(.dark) .desktop-workspace .ew-button.primary:hover:not(:disabled) {
-  background: var(--atomic-green);
-  color: var(--atomic-on-accent);
+  background: var(--eitny-green);
+  color: var(--eitny-on-accent);
 }

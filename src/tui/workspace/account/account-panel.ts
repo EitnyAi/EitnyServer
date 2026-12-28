@@ -7,7 +7,7 @@ import { actionButton } from '../draw/cards.js'
 import type { WorkspaceState } from '../state.js'
 
 const INTRO =
-  'Sign in to share this server’s API with the devices on your Atomic Chat account: the desktop app now, mobile later. Each device pairs once and gets its own key.'
+  'Sign in to share this server’s API with the devices on your EitnyChat account: the desktop app now, mobile later. Each device pairs once and gets its own key.'
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 
@@ -92,7 +92,7 @@ export function drawAccountOverview(
   focus: string
 ) {
   const gap = bottom - y + 1 >= 13 ? 1 : 0
-  text(c, x, y, 'Atomic Chat account', COLORS.text, width, undefined, true)
+  text(c, x, y, 'EitnyChat account', COLORS.text, width, undefined, true)
   text(c, x, y + 1 + gap, accountLine(account), COLORS.text, width)
   if (account.signed_in) return drawSignedIn(c, account, x, y + 2 + gap, width, gap, focus)
   const intro = wrapWords(INTRO, width).slice(0, gap ? 4 : 2)

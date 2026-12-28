@@ -135,7 +135,7 @@ export function repoPath(file) {
 export function renderRepoFile({ baseUrl, packageSignatures = true }) {
   return [
     '[atomic-chat]',
-    'name=Atomic Chat',
+    'name=EitnyChat',
     `baseurl=${baseUrl}/rpm`,
     'enabled=1',
     `gpgcheck=${packageSignatures ? 1 : 0}`,

@@ -54,7 +54,7 @@ describe('the account service', () => {
     expect(service.keys()).toEqual([])
   })
 
-  it('signs in by email as an Atomic Server, and refuses a second sign-in over it', async () => {
+  it('signs in by email as an Eitny Server, and refuses a second sign-in over it', async () => {
     const step = (await service.execute('account.signin.email.start', {
       email: 'ann@example.com',
     })) as AccountSignInStep

@@ -21,7 +21,7 @@ describe.skipIf(process.platform === 'win32' || !hasPython())('compact terminal 
     expect(runAtc(['config', 'set', 'tui.motion', 'false', '--data-folder', folder]).code).toBe(0)
     const result = runPty(
       [
-        { wait: 'ATOMIC SERVER' },
+        { wait: 'EITNY SERVER' },
         { type: '\u001b2' },
         { wait: 'Write a message' },
         { type: 'draft stays' },

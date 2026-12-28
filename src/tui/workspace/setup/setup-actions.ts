@@ -224,7 +224,7 @@ export async function setupAction(
         const selection = await wait(c.setup.plan(pending))
         let engine = view.engine
         if (selection.plan.provider === 'atomic-prism' && !engine.startsWith('atomic-prism|'))
-          throw new Error('This model requires Atomic Prism. Go back to Engines and choose it explicitly.')
+          throw new Error('This model requires Eitny Prism. Go back to Engines and choose it explicitly.')
         if (selection.plan.engine) {
           const e = selection.plan.engine
           engine = `${e.provider}|${e.version}|${e.backend}`

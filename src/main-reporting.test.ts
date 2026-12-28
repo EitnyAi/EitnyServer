@@ -15,7 +15,10 @@ describe('command error reporting', () => {
     [new AtcError('ATC_CHECKSUM_MISMATCH', 'Synthetic checksum mismatch'), 1],
   ])('reports an unexpected command failure before returning', async (error, count) => {
     const request = vi.fn<typeof fetch>(async () => new Response('{}'))
-    const io = recordingIo({ env: { ATC_SENTRY_DSN: 'https://abc@o1.ingest.sentry.io/42' }, fetch: request })
+    const io = recordingIo({
+      env: { ATC_SENTRY_DSN: 'https://abc@o1.ingest.sentry.io/42', ATC_TELEMETRY_ENABLED: 'true' },
+      fetch: request,
+    })
     expect(
       await runCli([], io, {
         paths: tmp.paths,
@@ -37,11 +40,17 @@ describe('command error reporting', () => {
     for (const [error, env] of [
       [new AtcError('ATC_USAGE', 'bad argument'), {}],
       [new TypeError('defect'), { DO_NOT_TRACK: '1' }],
+      // The default: off until the config turns it on.
+      [new TypeError('defect'), { ATC_TELEMETRY_ENABLED: '' }],
     ] as const) {
       await runCli(
         [],
         recordingIo({
-          env: { ATC_SENTRY_DSN: 'https://abc@o1.ingest.sentry.io/42', ...env },
+          env: {
+            ATC_SENTRY_DSN: 'https://abc@o1.ingest.sentry.io/42',
+            ATC_TELEMETRY_ENABLED: 'true',
+            ...env,
+          },
           fetch: request,
         }),
         {

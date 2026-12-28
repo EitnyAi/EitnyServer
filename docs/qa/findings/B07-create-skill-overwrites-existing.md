@@ -3,7 +3,7 @@
 - **Status:** Fixed — verified by regression tests in this change. See the [fix validation session](../sessions/2026-10-29-fixes.md).
 - **Priority:** P2.
 - **First observed:** [2026-10-29, pass 02](../sessions/2026-10-29-pass-02.md).
-- **Environment:** Atomic Server 0.2.8, core 0.19.1, product commit `41cc1f776e31`, admin build `8c7fb29570b81ff1`; macOS 26.6.2 arm64; interactive Codex in-app browser; fresh isolated workspace.
+- **Environment:** Eitny Server 0.2.8, core 0.19.1, product commit `41cc1f776e31`, admin build `8c7fb29570b81ff1`; macOS 26.6.2 arm64; interactive Codex in-app browser; fresh isolated workspace.
 
 ## Reproduce
 

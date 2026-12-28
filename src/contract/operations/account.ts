@@ -1,7 +1,7 @@
 import { operation } from './define.js'
 
 /**
- * The Atomic Chat account: signing this server in and sharing its API with the account's devices. All of it
+ * The EitnyChat account: signing this server in and sharing its API with the account's devices. All of it
  * is `secret`: it opens this server to other devices, hands out codes or shows a waiting sign-in code, so an
  * agent gets it only with `atc mcp --allow-secrets`.
  */
@@ -10,7 +10,7 @@ export const ACCOUNT_OPERATIONS = [
     'account.status',
     'Account',
     'secret',
-    'Show the signed-in Atomic Chat account, a sign-in in progress, and remote access sharing with its devices.',
+    'Show the signed-in EitnyChat account, a sign-in in progress, and remote access sharing with its devices.',
     {},
     // Secret, though it changes nothing: a waiting sign-in code would let whoever approves it first own the server.
     { mutates: false }

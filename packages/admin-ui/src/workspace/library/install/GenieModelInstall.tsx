@@ -174,7 +174,7 @@ export function GenieModelInstall({
       {engine !== 'geniex' && <RuntimeModelFacts metadata={metadata} />}
       {model.origin === 'qualcomm' && <p className="ew-muted">Qualcomm AI Hub</p>}
       {model.unverified === true && (
-        <p className="runtime-model-source">Hugging Face · not verified by Atomic Chat</p>
+        <p className="runtime-model-source">Hugging Face · not verified by EitnyChat</p>
       )}
       {metadata.gated === true && (
         <p>Accept the model terms on Hugging Face and set HF_TOKEN on the server.</p>

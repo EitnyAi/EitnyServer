@@ -14,7 +14,7 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
 /** Key N migrates a version-N document to N+1. */
 export const MIGRATIONS: Record<number, Migration> = {
   /**
-   * 7 → 8: accounts ship to everyone and `account.enabled` now defaults to on. Every config written before
+   * 7 → 8: the original project turned accounts on by default here (this version keeps them off). Every config written before
    * carried the old default (`config set` saves the whole table), and the account commands were hidden, so a
    * stored `false` is that default, not a choice: it is dropped and the new default applies. A `true` stays.
    */
@@ -61,7 +61,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   },
   2: (raw) => ({ ...raw }),
   /**
-   * 1 → 2: `atc serve` is gone (ADR "Name the product Atomic Server and align the commands with
+   * 1 → 2: `atc serve` is gone (ADR "Name the product Eitny Server and align the commands with
    * the app"). Its engine and the duplicate `engines.provider` become `engines.default`; its model,
    * context size and GPU layers are dropped — the model is named on `atc run`, and the other two are
    * engine settings the core owns.

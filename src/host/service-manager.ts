@@ -65,7 +65,7 @@ export function systemdUnit(o: ServiceOptions): string {
   const exec = [...o.command, ...serverArgs(o)].map(systemdWord).join(' ')
   return [
     '[Unit]',
-    'Description=Atomic Chat server (atc)',
+    'Description=EitnyChat server (atc)',
     'After=network-online.target',
     'Wants=network-online.target',
     '',
@@ -94,7 +94,7 @@ export function escapeXml(text: string): string {
     .replace(/'/g, '&apos;')
 }
 
-export const launchdLabel = (name: string): string => `ai.atomic.${name}`
+export const launchdLabel = (name: string): string => `ai.eitny.${name}`
 
 export function launchdPlist(o: ServiceOptions): string {
   const strings = [...o.command, ...serverArgs(o)].map((a) => `    <string>${escapeXml(a)}</string>`)
@@ -184,7 +184,7 @@ export function scheduledTaskXml(
   return [
     '<?xml version="1.0" encoding="UTF-16"?>',
     '<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">',
-    '  <RegistrationInfo><Description>Atomic Chat server (atc)</Description></RegistrationInfo>',
+    '  <RegistrationInfo><Description>EitnyChat server (atc)</Description></RegistrationInfo>',
     '  <Triggers>',
     ...trigger,
     '  </Triggers>',

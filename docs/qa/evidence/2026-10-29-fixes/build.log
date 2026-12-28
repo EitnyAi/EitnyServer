@@ -1,9 +1,9 @@
 
-> @atomicbot-ai/atc@0.2.8 build:bin
+> @eitnyai/atc@0.2.8 build:bin
 > npm run embed:ui && node scripts/build-binaries.mjs --host
 
 
-> @atomicbot-ai/atc@0.2.8 embed:ui
+> @eitnyai/atc@0.2.8 embed:ui
 > node scripts/embed-admin-assets.mjs
 
 embedded 109 file(s) from packages/admin-ui/dist → src/admin/static-assets.generated.ts (build 1ecc01e5a5d1b786)

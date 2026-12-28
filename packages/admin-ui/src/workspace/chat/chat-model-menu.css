@@ -48,7 +48,7 @@
   flex-shrink: 0;
 }
 .chat-model-menu .chat-model-search:focus-within {
-  outline: 2px solid var(--atomic-focus-ring);
+  outline: 2px solid var(--eitny-focus-ring);
   outline-offset: 1px;
 }
 .chat-model-menu .chat-model-search input {
@@ -188,7 +188,7 @@
   cursor: default;
 }
 .chat-model-menu button:focus-visible {
-  outline: 2px solid var(--atomic-focus-ring);
+  outline: 2px solid var(--eitny-focus-ring);
   outline-offset: -2px;
 }
 

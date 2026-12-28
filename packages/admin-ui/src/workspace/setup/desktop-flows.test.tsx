@@ -57,7 +57,7 @@ it('keeps the desktop controls while going directly from media to server destina
   await userEvent.click(screen.getByRole('button', { name: 'Continue', exact: true }))
   await userEvent.click(screen.getByRole('button', { name: 'Continue', exact: true }))
   expect(screen.queryByRole('button', { name: /Everyday use/ })).not.toBeInTheDocument()
-  expect(screen.getByRole('heading', { name: 'How will you use Atomic Server?' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'How will you use Eitny Server?' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: /Connect an agent/ })).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: /Configure an endpoint/ }))
   await waitFor(() => expect(destination).toHaveBeenCalledWith('endpoint'))

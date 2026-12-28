@@ -60,7 +60,7 @@ export function agentProfile(
   if (!model.trim()) throw new Error('Choose a model before opening an agent.')
   if (id === 'codex') {
     const fields = {
-      name: 'Atomic Chat',
+      name: 'EitnyChat',
       base_url: base,
       env_key: 'ATC_AGENT_API_KEY',
       wire_api: 'responses',
@@ -153,7 +153,7 @@ export function agentProfile(
   const provider =
     major >= 2
       ? {
-          name: 'Atomic Chat',
+          name: 'EitnyChat',
           env: ['ATC_AGENT_API_KEY'],
           package: '@opencode/ai/providers/openai-compatible',
           settings: { baseURL: base, apiKey: '{env:ATC_AGENT_API_KEY}' },
@@ -161,7 +161,7 @@ export function agentProfile(
         }
       : {
           npm: '@ai-sdk/openai-compatible',
-          name: 'Atomic Chat',
+          name: 'EitnyChat',
           // A long local turn must not hit the SDK's own request and header timeouts.
           options: { baseURL: base, apiKey: '{env:ATC_AGENT_API_KEY}', timeout: false, headerTimeout: false },
           models: {

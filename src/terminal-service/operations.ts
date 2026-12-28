@@ -17,7 +17,7 @@ export interface StartApiOptions {
  * every request, on any address. `apiKey` is one of those keys, so the core reports the API as keyed.
  *
  * Before the core binds, the port is probed: on macOS a loopback bind succeeds beside a foreign
- * wildcard listener (the Atomic Chat desktop app's `0.0.0.0:1337`), and the API would then take that
+ * wildcard listener (the EitnyChat desktop app's `0.0.0.0:1337`), and the API would then take that
  * program's loopback traffic. The core alone cannot tell; its bind just works.
  */
 export async function startApi(
@@ -45,7 +45,7 @@ async function assertPortFree({ probePort, status }: StartApiOptions, host: stri
   if (status?.running && status.host === host && status.port === port) return
   if ((await probePort(host, port)) === 'free') return
   throw new AtcError('ATC_PORT_BUSY', `Port ${port} on ${host} is in use by another program.`, {
-    ...(port === 1337 ? { details: 'Atomic Chat also uses API port 1337 by default.' } : {}),
+    ...(port === 1337 ? { details: 'EitnyChat also uses API port 1337 by default.' } : {}),
     hint: 'stop that program, or `atc config set api.port <port>`',
   })
 }

@@ -132,7 +132,7 @@ describe('atc service', () => {
       t = testRun({
         running: true,
         io: {
-          env: { ATC_SENTRY_DSN: 'https://abc@o1.ingest.sentry.io/42' },
+          env: { ATC_SENTRY_DSN: 'https://abc@o1.ingest.sentry.io/42', ATC_TELEMETRY_ENABLED: 'true' },
           fetch: request,
         },
         deps: { host: fakeHost({ services: manager, facts: facts({ platform: 'win32' }) }) },
@@ -162,7 +162,7 @@ describe('atc service', () => {
       t = testRun({
         running: true,
         io: {
-          env: { ATC_SENTRY_DSN: 'https://abc@o1.ingest.sentry.io/42' },
+          env: { ATC_SENTRY_DSN: 'https://abc@o1.ingest.sentry.io/42', ATC_TELEMETRY_ENABLED: 'true' },
           fetch: request,
         },
         deps: { host: fakeHost({ services: manager, facts: facts({ platform: 'win32' }) }) },

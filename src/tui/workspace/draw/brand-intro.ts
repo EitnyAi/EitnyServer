@@ -16,7 +16,7 @@ export function drawIntroBrand(c: Canvas, seconds = 0, motion = true, prompt = '
       ? INTRO_WORDMARK
       : c.height >= 24 && c.width >= 75
         ? SERVER_WORDMARK
-        : ['A T O M I C   S E R V E R']
+        : ['E I T N Y   S E R V E R']
   const titleY = Math.min(
     c.height - (medium && !full ? 6 : 8) - wordmark.length,
     top + markHeight + (full ? 4 : 2)

@@ -22,16 +22,16 @@ it.each([
   ['status-starting', 'surface'],
 ])('keeps readable light-theme contrast for %s on %s', (foreground, background) => {
   const colors = workspaceTheme('light') as Record<string, string>
-  const a = luminance(colors[`--atomic-${foreground}`]!),
-    b = luminance(colors[`--atomic-${background}`]!)
+  const a = luminance(colors[`--eitny-${foreground}`]!),
+    b = luminance(colors[`--eitny-${background}`]!)
   expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(4.5)
 })
 
 it.each(['light', 'dark'] as const)('keeps the %s focus ring distinct from surrounding surfaces', (theme) => {
   const colors = workspaceTheme(theme) as Record<string, string>
   for (const surface of ['ground', 'surface', 'header']) {
-    const a = luminance(colors['--atomic-focus-ring']!),
-      b = luminance(colors[`--atomic-${surface}`]!)
+    const a = luminance(colors['--eitny-focus-ring']!),
+      b = luminance(colors[`--eitny-${surface}`]!)
     expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(3)
   }
 })

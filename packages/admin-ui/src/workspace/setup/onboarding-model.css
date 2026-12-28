@@ -35,7 +35,7 @@
   height: 32px;
 }
 .first-model-downloaded {
-  color: var(--atomic-status-running);
+  color: var(--eitny-status-running);
   font-size: 12px;
 }
 .first-model-actionbar {

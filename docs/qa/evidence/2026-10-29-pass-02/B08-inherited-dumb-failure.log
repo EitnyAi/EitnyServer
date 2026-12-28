@@ -6,7 +6,7 @@
      → Agents & tools, Filters, click Filters, Format: LiteRT-LM, click Format: LiteRT-LM, Gemma 3 1B, click Gemma 4 E4B, Install engine, click Install engine, Not installed
 Usage: atc <command> [options]
 
-Atomic Server keeps models on this machine and serves them over an OpenAI-compatible API; atc is its command. Install an engine, pull a model, run it — and manage it all from here, the terminal UI (bare `atc` on a terminal) or the local web admin.
+Eitny Server keeps models on this machine and serves them over an OpenAI-compatible API; atc is its command. Install an engine, pull a model, run it — and manage it all from here, the terminal UI (bare `atc` on a terminal) or the local web admin.
 
 Server:
   control  Typed server operations for scripts and agents
@@ -102,7 +102,7 @@ Run `atc <command> --help` for a command; `atc <command> <subcommand> --help` fo
 AssertionError: Agents & tools, Filters, click Filters, Format: LiteRT-LM, click Format: LiteRT-LM, Gemma 3 1B, click Gemma 4 E4B, Install engine, click Install engine, Not installed
 Usage: atc <command> [options]
 
-Atomic Server keeps models on this machine and serves them over an OpenAI-compatible API; atc is its command. Install an engine, pull a model, run it — and manage it all from here, the terminal UI (bare `atc` on a terminal) or the local web admin.
+Eitny Server keeps models on this machine and serves them over an OpenAI-compatible API; atc is its command. Install an engine, pull a model, run it — and manage it all from here, the terminal UI (bare `atc` on a terminal) or the local web admin.
 
 Server:
   control  Typed server operations for scripts and agents

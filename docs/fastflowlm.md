@@ -1,4 +1,4 @@
-# FastFlowLM on Atomic Server
+# FastFlowLM on Eitny Server
 
 FastFlowLM runs native chat models on an AMD XDNA2 NPU on Windows x64 or Linux x64. The core chooses compatible engine builds and checks the NPU from the account actually running the server. A successful probe in an administrator shell does not prove that a background service has device access or sufficient memlock.
 
@@ -49,9 +49,9 @@ Resume with the same request ID keeps the original source commits even if the ca
 
 In admin and TUI, open **Engines → FastFlowLM** for builds and NPU preparation, and **Library → FastFlowLM** or guided setup for models. Both use the same preparation operation, exact consent and durable download jobs as CLI.
 
-## Atomic Chat integration handoff
+## EitnyChat integration handoff
 
-The [desktop handoff in the shared spec](../../atomic-chat-spec/openspec/changes/add-fastflowlm-runtime/rulings/desktop-handoff.md) records the FLM pitfalls found in Atomic Server: driver and memlock setup, probe and file-check costs, catalog/variant selection, launch settings, cancellation and recovery. Desktop tasks and regression scenarios link to it; server hardware results do not qualify the desktop integration.
+The [desktop handoff in the shared spec](../../atomic-chat-spec/openspec/changes/add-fastflowlm-runtime/rulings/desktop-handoff.md) records the FLM pitfalls found in Eitny Server: driver and memlock setup, probe and file-check costs, catalog/variant selection, launch settings, cancellation and recovery. Desktop tasks and regression scenarios link to it; server hardware results do not qualify the desktop integration.
 
 ## Development and release gates
 

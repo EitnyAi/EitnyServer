@@ -1,5 +1,5 @@
 import type { QualcommBundle } from './qualcomm.js'
-// Catalog parser shared in behavior with Atomic Chat's services/geniex/curated.ts (250aa30ae).
+// Catalog parser shared in behavior with EitnyChat's services/geniex/curated.ts (250aa30ae).
 import { GENIEX_CHIPS, GENIEX_DEVICES, type GeniexChip, type GeniexDevice } from '@atomic-chat/core/contracts'
 import { projectAtomicModelCollection } from '@atomic-chat/core/client'
 import { fetchConfList, type ConfListOptions } from '../models/conf-list.js'

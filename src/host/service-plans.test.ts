@@ -53,18 +53,18 @@ describe('install, uninstall and control plans', () => {
       'darwin',
       false,
       [
-        'write /home/u/Library/LaunchAgents/ai.atomic.atc.plist',
-        'launchctl bootout gui/501/ai.atomic.atc (may fail)',
-        'launchctl bootstrap gui/501 /home/u/Library/LaunchAgents/ai.atomic.atc.plist',
+        'write /home/u/Library/LaunchAgents/ai.eitny.atc.plist',
+        'launchctl bootout gui/501/ai.eitny.atc (may fail)',
+        'launchctl bootstrap gui/501 /home/u/Library/LaunchAgents/ai.eitny.atc.plist',
       ],
     ],
     [
       'darwin',
       true,
       [
-        'write /Library/LaunchDaemons/ai.atomic.atc.plist',
-        'launchctl bootout system/ai.atomic.atc (may fail)',
-        'launchctl bootstrap system /Library/LaunchDaemons/ai.atomic.atc.plist',
+        'write /Library/LaunchDaemons/ai.eitny.atc.plist',
+        'launchctl bootout system/ai.eitny.atc (may fail)',
+        'launchctl bootstrap system /Library/LaunchDaemons/ai.eitny.atc.plist',
       ],
     ],
     [
@@ -99,8 +99,8 @@ describe('install, uninstall and control plans', () => {
     [
       'darwin',
       [
-        'launchctl bootout gui/501/ai.atomic.atc (may fail)',
-        'remove /home/u/Library/LaunchAgents/ai.atomic.atc.plist',
+        'launchctl bootout gui/501/ai.eitny.atc (may fail)',
+        'remove /home/u/Library/LaunchAgents/ai.eitny.atc.plist',
       ],
     ],
     ['win32', ['schtasks /End /TN atc (may fail)', 'schtasks /Delete /F /TN atc']],
@@ -112,9 +112,9 @@ describe('install, uninstall and control plans', () => {
     ['linux', 'start', ['systemctl --user start atc.service']],
     ['linux', 'stop', ['systemctl --user stop atc.service']],
     ['linux', 'restart', ['systemctl --user restart atc.service']],
-    ['darwin', 'start', ['launchctl kickstart gui/501/ai.atomic.atc']],
-    ['darwin', 'stop', ['launchctl kill SIGTERM gui/501/ai.atomic.atc (may fail)']],
-    ['darwin', 'restart', ['launchctl kickstart -k gui/501/ai.atomic.atc']],
+    ['darwin', 'start', ['launchctl kickstart gui/501/ai.eitny.atc']],
+    ['darwin', 'stop', ['launchctl kill SIGTERM gui/501/ai.eitny.atc (may fail)']],
+    ['darwin', 'restart', ['launchctl kickstart -k gui/501/ai.eitny.atc']],
     ['win32', 'start', ['schtasks /Run /TN atc']],
     ['win32', 'stop', ['schtasks /End /TN atc (may fail)']],
     ['win32', 'restart', ['schtasks /End /TN atc (may fail)', 'schtasks /Run /TN atc']],
@@ -136,7 +136,7 @@ describe('status probes', () => {
     ['linux', result({ stdout: 'active\n' }), true],
     ['linux', result({ code: 3, stdout: 'inactive\n' }), false],
     ['linux', result({ error: 'ENOENT' }), null],
-    ['darwin', result({ stdout: 'gui/501/ai.atomic.atc = {\n\tstate = running\n' }), true],
+    ['darwin', result({ stdout: 'gui/501/ai.eitny.atc = {\n\tstate = running\n' }), true],
     ['darwin', result({ stdout: '\tstate = not running\n' }), false],
     ['win32', result({ stdout: '4\r\n' }), true],
     ['win32', result({ stdout: '3\r\n' }), false],
@@ -165,8 +165,8 @@ function fakes(results: Record<string, ExecResult> = {}) {
 describe('the runner', () => {
   it('stops at the first failing command and names it, but tolerates the optional ones', async () => {
     const f = fakes({
-      'launchctl bootout gui/501/ai.atomic.atc': result({ code: 3, stderr: 'no such job' }),
-      'launchctl bootstrap gui/501 /home/u/Library/LaunchAgents/ai.atomic.atc.plist': result({
+      'launchctl bootout gui/501/ai.eitny.atc': result({ code: 3, stderr: 'no such job' }),
+      'launchctl bootstrap gui/501 /home/u/Library/LaunchAgents/ai.eitny.atc.plist': result({
         code: 5,
         stderr: 'Bootstrap failed: 5: Input/output error',
       }),

@@ -189,7 +189,7 @@ describe('workspace operations', () => {
     expect(request.mock.calls[0]?.[1]?.headers).toMatchObject({ Authorization: 'Bearer test-key' })
     expect(JSON.parse(String(request.mock.calls[0]?.[1]?.body))).toMatchObject({
       stream: false,
-      messages: [{ role: 'system', content: expect.stringContaining('You are Atomic Chat') }, ...messages],
+      messages: [{ role: 'system', content: expect.stringContaining('You are EitnyChat') }, ...messages],
     })
     expect(await service.execute('history.load', { id: result['conversation_id'] })).toMatchObject({
       messages: [messages[0], response.choices[0]!.message],

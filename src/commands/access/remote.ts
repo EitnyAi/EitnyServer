@@ -87,7 +87,7 @@ async function addDevice(ctx: CommandContext): Promise<number> {
 
 export const remoteCommand = defineCommand({
   name: 'remote',
-  summary: 'Share this server with the devices of its Atomic Chat account',
+  summary: 'Share this server with the devices of its EitnyChat account',
   group: 'access',
   description:
     'Devices signed in to the same account pair once — with a code, a link, or by asking and being allowed here — and get their own key for this server’s API, and its current address through the tunnel or the local network. Sign in first: atc login.',

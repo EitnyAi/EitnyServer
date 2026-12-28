@@ -124,7 +124,7 @@ describe(`atc tui (${command.join(' ')})`, () => {
         { type: '\u001b1' },
         { type: '\u000b' },
         // Settings shows "Keyboard shortcuts" too: wait for what only the Help overlay draws.
-        { wait: 'Email support', fresh: true },
+        { wait: 'New GitHub issue', fresh: true },
         // Esc and Ctrl+Q may reach a busy atc as one event; it reads that as both keys.
         { type: '\u001b' },
         { type: '\u0011' },
@@ -149,7 +149,7 @@ describe(`atc tui (${command.join(' ')})`, () => {
       const screen = strip(result.out)
       expect(result.ok, result.failed.join(', ') + '\n' + screen.slice(-2000)).toBe(true)
       expect(result.code, screen.slice(-2000)).toBe(0)
-      expect(screen).toContain('ATOMIC SERVER')
+      expect(screen).toContain('EITNY SERVER')
       expect(result.out).toContain('\u001b[?1006l')
       expect(result.out).toContain('\u001b[?1049h')
       expect(result.out).toContain('\u001b[?1049l')
@@ -164,7 +164,7 @@ describe(`atc tui (${command.join(' ')})`, () => {
       const steps = [
         { wait: 'Agents & tools' },
         { type: '\u000b' },
-        { wait: 'Email support', fresh: true },
+        { wait: 'New GitHub issue', fresh: true },
         { type: '\u001b\u0011' },
       ]
       const res = spawnSync(

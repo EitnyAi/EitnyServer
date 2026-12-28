@@ -95,7 +95,7 @@ export const chatCommand = defineCommand({
       String(inv.values['model'] ?? config.values.tui.model) ||
       (await listChatModels(endpoint, ctx.io.fetch, key))[0]
     if (!model)
-      throw new AtcError('ATC_USAGE', 'No model is available. Connect Atomic Chat and load a model first.')
+      throw new AtcError('ATC_USAGE', 'No model is available. Connect EitnyChat and load a model first.')
     let reply = ''
     try {
       await streamChat({

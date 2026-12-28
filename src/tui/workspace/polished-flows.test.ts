@@ -41,7 +41,7 @@ it.each([
     }
     const frame = workspaceFrame(s, width!, height!, 0)
     const output = shown(frame)
-    if (step !== 'connect') expect(output).toContain(height! <= 35 ? 'ATOMIC SERVER' : '(o)(o)')
+    if (step !== 'connect') expect(output).toContain(height! <= 35 ? 'EITNY SERVER' : '(o)(o)')
     if (step !== 'connect') {
       expect(output).toContain('Qwen 4B')
       expect(output).toContain('~5 sec')

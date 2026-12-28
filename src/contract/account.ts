@@ -1,5 +1,5 @@
 /**
- * The Atomic Chat account as the server shows it (`snapshot.account`): who is signed in, how far a sign-in
+ * The EitnyChat account as the server shows it (`snapshot.account`): who is signed in, how far a sign-in
  * got, and this server's remote access host. Never a token, a key, a pairing code or an address.
  */
 

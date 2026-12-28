@@ -11,7 +11,6 @@ import {
   readmeInstallBlock,
   renderPkgbuild,
   renderRepoFile,
-  REPOSITORY,
   repoPath,
   selectReleases,
   syncPlan,
@@ -212,7 +211,9 @@ describe('readmeInstallBlock', () => {
     expect(readmeInstallBlock(readme, 'apt')).toBe('sudo apt install atc\n')
   })
 
-  it.each(['apt', 'dnf'])('finds the %s instructions in README.md, on the repository URL', (name) => {
-    expect(readmeInstallBlock(readFileSync('README.md', 'utf8'), name)).toContain(REPOSITORY.baseUrl)
+  it.each(['apt', 'dnf'])('README.md gives no %s instructions while Eitny has no package repository', (name) => {
+    expect(() => readmeInstallBlock(readFileSync('README.md', 'utf8'), name)).toThrow(
+      `no <!-- install:${name} -->`
+    )
   })
 })

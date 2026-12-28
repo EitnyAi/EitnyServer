@@ -1,10 +1,10 @@
-import { AtomicMark } from './AtomicMark'
+import { EitnyMark } from './EitnyMark'
 
 export function WorkspaceBrand() {
   return (
     <div className="workspace-brand">
-      <AtomicMark />
-      <span>Atomic Server</span>
+      <EitnyMark />
+      <span>Eitny Server</span>
     </div>
   )
 }

@@ -13,7 +13,7 @@ it('shows engine progress and a retry only for failed jobs without model pause o
           id: 'engine',
           taskId: 'engine',
           kind: 'engine',
-          name: 'Atomic Prism',
+          name: 'Eitny Prism',
           stage: 'downloading',
           transferred: 20,
           total: 100,
@@ -30,14 +30,14 @@ it('shows engine progress and a retry only for failed jobs without model pause o
     }
   )
   render(<Downloads workspace={fixture.workspace} />)
-  expect(screen.getByText('Atomic Prism')).toBeInTheDocument()
+  expect(screen.getByText('Eitny Prism')).toBeInTheDocument()
   expect(screen.getAllByRole('progressbar')[0]).toHaveAttribute('value', '20')
   expect(screen.getByRole('alert')).toHaveTextContent('Network unavailable')
   expect(screen.queryByRole('button', { name: 'Pause' })).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /Remove download|Delete model/ })).not.toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
   await waitFor(() => expect(fixture.execute).toHaveBeenCalledWith('engines.retry', { id: 'failed' }))
-  expect(screen.queryByRole('button', { name: 'Dismiss Atomic Prism' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Dismiss Eitny Prism' })).not.toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Dismiss llama.cpp' }))
   await waitFor(() => expect(fixture.execute).toHaveBeenCalledWith('engines.dismiss', { id: 'failed' }))
 })

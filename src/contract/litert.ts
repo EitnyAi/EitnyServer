@@ -34,7 +34,7 @@ export interface LiteRtVariantRow {
   verdict: LiteRtLmCheckResult
 }
 
-/** A LiteRT-LM model: conf's (checked by Atomic Chat) or a Hugging Face repository (not checked). */
+/** A LiteRT-LM model: conf's (checked by EitnyChat) or a Hugging Face repository (not checked). */
 export interface LiteRtModelRow {
   origin: 'curated' | 'huggingface'
   /** conf's id, or the repository for a Hugging Face model. */
@@ -44,7 +44,7 @@ export interface LiteRtModelRow {
   license: string | null
   /** The repository's terms must be accepted: the download needs the server's `HF_TOKEN`. */
   gated: boolean
-  /** A Hugging Face model: not checked by Atomic Chat. */
+  /** A Hugging Face model: not checked by EitnyChat. */
   unverified: boolean
   repo: string
   /** The commit every file is downloaded from. */

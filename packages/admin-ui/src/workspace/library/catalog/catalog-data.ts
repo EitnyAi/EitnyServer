@@ -40,7 +40,7 @@ export function catalogCards(result: unknown, format: CatalogFormat, engine = ''
     return rows(r.models).map((m) => ({
       id: m.model_id,
       title: m.name,
-      summary: `${text(m.default_variant, 'no variant runs here')}${m.unverified ? ' · Hugging Face, not verified by Atomic Chat' : ''}${m.gated ? ' · gated' : ''}`,
+      summary: `${text(m.default_variant, 'no variant runs here')}${m.unverified ? ' · Hugging Face, not verified by EitnyChat' : ''}${m.gated ? ' · gated' : ''}`,
       format: format === 'geniex' ? 'GenieX' : 'LiteRT-LM',
       providers: [format === 'geniex' ? 'geniex' : 'litert-lm'],
       [format]: m,

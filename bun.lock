@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "@atomicbot-ai/atc",
+      "name": "@eitnyai/atc",
       "dependencies": {
         "@atomic-chat/core": "0.24.8",
         "@hpke/chacha20poly1305": "1.8.0",
@@ -32,7 +32,7 @@
       },
     },
     "packages/admin-ui": {
-      "name": "@atomicbot-ai/atc-admin-ui",
+      "name": "@eitnyai/atc-admin-ui",
       "version": "0.1.0",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.4",
@@ -89,7 +89,7 @@
 
     "@atomic-chat/core": ["@atomic-chat/core@0.24.8", "", { "dependencies": { "@ai-sdk/openai-compatible": "^1.0.28", "ai": "^5.0.121", "smol-toml": "^1.9.1", "tar": "^7.4.3", "yaml": "^2.8.1", "yauzl": "^3.2.0" }, "bin": { "atomic-chat-core": "dist/cli/bin.js" } }, "sha512-uyF/EQQWOJMD8IT5quDdxJUicBgZhEEkB8HBtpZQ6i5kDhE/lPCoOUWJJ1OtCpn92s8qkSv3BC2dhPmJPMqEQg=="],
 
-    "@atomicbot-ai/atc-admin-ui": ["@atomicbot-ai/atc-admin-ui@workspace:packages/admin-ui"],
+    "@eitnyai/atc-admin-ui": ["@eitnyai/atc-admin-ui@workspace:packages/admin-ui"],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 

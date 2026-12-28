@@ -28,12 +28,12 @@
   background: var(--ew-raised);
 }
 .directory-row:focus-visible {
-  outline: 2px solid var(--atomic-focus-ring);
+  outline: 2px solid var(--eitny-focus-ring);
   outline-offset: -3px;
   border-radius: 6px;
 }
 .directory-row[aria-pressed='true'] {
-  background: var(--atomic-focus);
+  background: var(--eitny-focus);
 }
 .directory-row > svg {
   flex: none;

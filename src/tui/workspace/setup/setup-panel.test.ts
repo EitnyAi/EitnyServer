@@ -85,7 +85,7 @@ it('offers the managed engines and Foundry Local the core registers beside llama
     expect(at(name)).toBeGreaterThan(at('llama.cpp'))
   expect(at('vLLM')).toBeLessThan(at('TensorRT-LLM'))
   expect(at('TensorRT-LLM')).toBeLessThan(at('Foundry Local'))
-  expect(screen).not.toContain('Atomic Prism')
+  expect(screen).not.toContain('Eitny Prism')
 })
 
 it('offers no managed engine where the core registers none (macOS)', () => {

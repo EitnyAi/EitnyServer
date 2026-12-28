@@ -10,7 +10,7 @@
              │   Image| Assistant, skills & tools                                                |
 │    >_     ││   Video|                                                                          |
 │Playground ││        | Assistant                                                                |
-             │   + New|  (o) Atomic Chat                                                         |
+             │   + New|  (o) EitnyChat                                                         |
 │    [#]    ││  Recent|  ( ) No assistant                                                        |
 │  Models   ││        | Skills                                                                   |
              │        |  [ ] qa-pass06-00                                                        |

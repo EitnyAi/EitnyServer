@@ -1,5 +1,5 @@
 // Lifted from Atomic-Chat/web-app/src/components/left-sidebar/NavigationRail.tsx @ 807b4d9; adapted: shared support links and server controls.
-import { Github, Mail, MessageCircle, X } from 'lucide-react'
+import { Github, X } from 'lucide-react'
 import { useDialog } from './useDialog'
 import './help-menu.css'
 
@@ -29,15 +29,7 @@ export function HelpMenu({
             <X size={18} />
           </button>
         </header>
-        <a href="mailto:support@atomic.chat">
-          <Mail size={18} />
-          Email support
-        </a>
-        <a href="https://discord.com/invite/FTk2MvZwJH" target="_blank" rel="noreferrer">
-          <MessageCircle size={18} />
-          Discord
-        </a>
-        <a href="https://github.com/AtomicBot-ai/Atomic-Chat/issues/new" target="_blank" rel="noreferrer">
+        <a href="https://github.com/EitnyAi/EitnyServer/issues/new" target="_blank" rel="noreferrer">
           <Github size={18} />
           New GitHub issue
         </a>

@@ -1,4 +1,4 @@
-// File selection follows Atomic Chat's services/geniex/huggingface.ts (250aa30ae).
+// File selection follows EitnyChat's services/geniex/huggingface.ts (250aa30ae).
 import type { GeniexHubFile } from './list.js'
 export type GgufFileClass = { kind: 'model'; quantization: string } | { kind: 'mmproj' }
 

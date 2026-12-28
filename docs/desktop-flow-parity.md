@@ -4,7 +4,7 @@ Reference: the owner-selected `atomic-chat-ui` redesign at **5043013**, inspecte
 
 ## Reference screens and controls
 
-| Reference | Atomic Server web | Atomic Server terminal |
+| Reference | Eitny Server web | Eitny Server terminal |
 | --- | --- | --- |
 | `preview/onboarding/Onboarding.tsx`: model-first setup | Installed models and model choices; selection starts the checked download without a confirmation screen | Installed choices scroll with focus; model cards start the recommended download; Versions is a control on each card |
 | Onboarding download strip above the heading/content | Model and transfer status in the shared workspace header, with progress and controls in Downloads | ASCII download frame above the heading/content on cloud and media steps; direct pause/resume and removal remain clickable |
@@ -33,7 +33,7 @@ Reference: the owner-selected `atomic-chat-ui` redesign at **5043013**, inspecte
 - Provider connection is checked before a Connected state appears. Model IDs can be discovered from the provider's compatible model-list endpoint; endpoint/model overrides are optional. Native-only provider APIs need a compatible gateway.
 - Agent/endpoint preparation loads the model, prepares credentials, starts the API and tests inference. Failures remain on the same flow with a retry. A new model selection preserves the agent, endpoint and connection step.
 - While a selected model downloads, its engine stays selected and configuration waits explicitly. Optional Minesweeper (web) and ASCII Space Invaders (terminal) return to the same draft; download completion never configures a connection automatically.
-- Desktop chat-first choices, client-device permissions, email reminders and simulated hardware/download data are omitted. Atomic Server's destination is a server or an agent connection.
+- Desktop chat-first choices, client-device permissions, email reminders and simulated hardware/download data are omitted. Eitny Server's destination is a server or an agent connection.
 
 ## Differences and limits
 

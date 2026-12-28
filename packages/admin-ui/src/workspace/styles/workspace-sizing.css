@@ -42,13 +42,13 @@
   padding: 7px 12px;
   line-height: 20px;
   font-size: 14px;
-  border-color: var(--atomic-control-border);
+  border-color: var(--eitny-control-border);
 }
 .desktop-workspace .ew-field {
   gap: 8px;
 }
 .desktop-workspace .ew-field .ew-error {
-  color: var(--atomic-status-error);
+  color: var(--eitny-status-error);
 }
 .desktop-workspace :is(.hub-model-row, .compact-downloads) .ew-button {
   min-height: 32px;
@@ -72,7 +72,7 @@
   margin: 0;
 }
 .desktop-workspace summary {
-  color: var(--atomic-muted);
+  color: var(--eitny-muted);
 }
 .desktop-workspace h1 {
   font-size: 24px;
@@ -83,31 +83,31 @@
   line-height: 24px;
 }
 .desktop-workspace :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--atomic-focus-ring);
+  outline: 2px solid var(--eitny-focus-ring);
   outline-offset: 2px;
 }
 .desktop-workspace :is(button, a)[aria-pressed='true'] {
-  box-shadow: inset 0 -2px var(--atomic-accent);
+  box-shadow: inset 0 -2px var(--eitny-accent);
 }
 .desktop-workspace .ew-button:active:not(:disabled) {
   box-shadow: inset 0 0 0 2px currentColor;
 }
 .desktop-workspace .sidebar-sections button.active {
-  background: var(--atomic-focus);
-  color: var(--atomic-text);
-  box-shadow: inset 3px 0 var(--atomic-accent);
+  background: var(--eitny-focus);
+  color: var(--eitny-text);
+  box-shadow: inset 3px 0 var(--eitny-accent);
 }
 .desktop-workspace .rail-item {
   background: transparent;
   border-color: transparent;
 }
 .desktop-workspace .rail-item.active {
-  background: var(--atomic-focus);
+  background: var(--eitny-focus);
   border-color: transparent;
-  box-shadow: inset 3px 0 var(--atomic-accent);
+  box-shadow: inset 3px 0 var(--eitny-accent);
 }
 .desktop-workspace .server-control-detail > svg {
-  color: var(--atomic-accent);
+  color: var(--eitny-accent);
 }
 .desktop-workspace .media-parameter {
   grid-template-columns: 80px minmax(40px, 1fr) 72px;

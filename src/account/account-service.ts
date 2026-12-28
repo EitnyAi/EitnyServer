@@ -41,7 +41,7 @@ export class AccountService {
   constructor(private readonly options: AccountServiceOptions) {
     const call = accountCaller(accountApiBase(options.env), options.fetch)
     const now = options.now ?? Date.now
-    const hostName = () => deviceName((options.hostname ?? osHostname)()) ?? 'Atomic Server'
+    const hostName = () => deviceName((options.hostname ?? osHostname)()) ?? 'Eitny Server'
     this.session = new AccountSession({ atcDir: options.atcDir, call, now })
     this.signIn = new SignIn({
       call,
@@ -113,13 +113,13 @@ export class AccountService {
   }
   private requireSignedIn(): void {
     if (!this.session.signedIn())
-      throw new AtcError('ATC_ACCOUNT_REQUIRED', 'This server is not signed in to an Atomic Chat account.', {
+      throw new AtcError('ATC_ACCOUNT_REQUIRED', 'This server is not signed in to an EitnyChat account.', {
         hint: 'Sign in with atc login.',
       })
   }
   async execute(operation: string, input: WorkspaceInput): Promise<unknown> {
     if (!this.options.enabled())
-      throw new AtcError('ATC_ACCOUNT_DISABLED', 'Atomic Chat accounts are turned off on this server.', {
+      throw new AtcError('ATC_ACCOUNT_DISABLED', 'EitnyChat accounts are turned off on this server.', {
         hint: 'Turn them on with atc config set account.enabled true, then atc restart.',
       })
     await this.session.load()

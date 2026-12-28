@@ -1,10 +1,10 @@
 # Exploratory QA findings
 
-A cumulative, repository-local ledger of evidence-backed Atomic Server defects and QA infrastructure failures. Product fixes are tracked separately from discovery.
+A cumulative, repository-local ledger of evidence-backed Eitny Server defects and QA infrastructure failures. Product fixes are tracked separately from discovery.
 
 ## Open findings
 
-- **B05 · P2** — [Atomic Prism crashes on Metal with the tested LFM2/LFM2.5 models; CPU and upstream work](findings/B05-prism-metal-model-crash.md).
+- **B05 · P2** — [Eitny Prism crashes on Metal with the tested LFM2/LFM2.5 models; CPU and upstream work](findings/B05-prism-metal-model-crash.md).
 
 ## Fixes — verified
 

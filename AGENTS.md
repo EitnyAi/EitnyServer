@@ -1,4 +1,4 @@
-# AGENTS.md — Atomic Server (`atc`, repository `atomic-server`)
+# AGENTS.md — Eitny Server (`atc`, repository `atomic-server`)
 
 Operating instructions for AI agents and humans working in this repository. Everything here applies to
 every task. Anything that applies only sometimes lives behind a link.
@@ -18,11 +18,11 @@ every task. Anything that applies only sometimes lives behind a link.
 
 ## 1. What this is
 
-**Atomic Server**: one binary, `atc`, that embeds `atomic-chat-core` (engines, models, the OpenAI-compatible
+**Eitny Server**: one binary, `atc`, that embeds `atomic-chat-core` (engines, models, the OpenAI-compatible
 `/v1` API) and adds what a server needs — a background server process that owns the data folder, a web
 admin on loopback, a terminal UI, and the privileged host steps of managed runtimes. No engine ships inside:
-engines are installed on demand and the core picks the build for the hardware. Atomic Server is a separate
-product from the Atomic Chat desktop app; they share the core and nothing else. Words in user-facing text
+engines are installed on demand and the core picks the build for the hardware. Eitny Server is a separate
+product from the EitnyChat desktop app; they share the core and nothing else. Words in user-facing text
 follow [`docs/concepts.md`](docs/concepts.md) ("server", not "daemon"; `run`/`unload` a model).
 
 Real today: the server and its lifecycle (including replacing one another build left running), OS services,
@@ -54,7 +54,7 @@ when this table is stale or a module's `index.ts` has no comment):
 <!-- module-map:start -->
 | Module | What it is |
 | --- | --- |
-| `src/account/` | The Atomic Chat account: signing the server in, its session, and sharing its API with the account's devices. |
+| `src/account/` | The EitnyChat account: signing the server in, its session, and sharing its API with the account's devices. |
 | `src/admin/` | The web admin: BFF routes, sessions, gates, the event relay, the embedded SPA and the listener. |
 | `src/agent-control/` | Agents driving the workspace operations: the `atc mcp` stdio session and `atc control` input. |
 | `src/agent-launch/` | Connecting coding agents: the supported agents, their profiles in the data folder, launching. |
@@ -70,7 +70,7 @@ when this table is stale or a module's `index.ts` has no comment):
 | `src/errors/` | `AtcError`, its codes, exit codes and the one rendering of any failure. Depends on nothing. |
 | `src/host/` | Host services: running programs, facts about the machine and session, elevation and the host-step protocol, OS services, ports. `nodeHostServices` is the real one; tests build the same shape from fakes. |
 | `src/output/` | Everything a command prints: colours, tables, the printer, progress, prompts and the logger. |
-| `src/telemetry/` | Error reports: what the core is told, atc's own reports beside the core's, and the one-time notice. |
+| `src/telemetry/` | Error reports: what the core is told, and atc's own reports beside the core's. |
 | `src/terminal-data/` | Client documents in the data folder: the cross-process store, API keys and chat history. |
 | `src/terminal-service/` | Public OpenAI-compatible calls for the terminal UI and `atc chat`: models, streamed chat, images. |
 | `src/terminal-setup/` | Guided model setup: engine choice, the curated catalog, durable setup records and bounded UI waits. |

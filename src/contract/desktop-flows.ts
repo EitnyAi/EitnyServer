@@ -7,7 +7,7 @@ export const FIRST_RUN_TITLES: Record<FirstRunStep, string> = {
   permissions: 'Permissions',
   cloud: 'Remote providers',
   media: 'Image and video models',
-  connect: 'How will you use Atomic Server?',
+  connect: 'How will you use Eitny Server?',
 }
 export const CONNECTION_AGENTS = [
   { id: 'claude', label: 'Claude Code' },

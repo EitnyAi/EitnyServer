@@ -1,15 +1,15 @@
-# Maintainer: Atomic Chat <support@atomic.chat>
+# Maintainer: Eitny <102955248+joineitny@users.noreply.github.com>
 #
-# Generated from packaging/PKGBUILD.in in https://github.com/AtomicBot-ai/atomic-server by the release
+# Generated from packaging/PKGBUILD.in in https://github.com/EitnyAi/EitnyServer by the release
 # workflow (scripts/linux-packages.mjs pkgbuild); change the template there, not this copy.
 
 pkgname=atc-bin
 pkgver=@PKGVER@
 _version=@VERSION@
 pkgrel=1
-pkgdesc='Atomic Server: install an inference engine, pull a model, serve it over an OpenAI-compatible API (https://atomic.chat)'
+pkgdesc='Eitny Server: install an inference engine, pull a model, serve it over an OpenAI-compatible API (https://github.com/EitnyAi/EitnyServer)'
 arch=('x86_64' 'aarch64')
-url='https://github.com/AtomicBot-ai/atomic-server'
+url='https://github.com/EitnyAi/EitnyServer'
 license=('Apache-2.0')
 depends=('glibc')
 # The server finds it on PATH for remote access; without it, the terminal UI and the web say how to install it.

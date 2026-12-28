@@ -39,9 +39,18 @@ describe('resolveAtcPaths', () => {
     )
   })
 
-  it("refuses the desktop app's folder", () => {
-    expect(() => resolveAtcPaths(linux(), '/home/u/.local/share/Atomic Chat/data')).toThrow(
-      /application data folder/
-    )
+  it.each(['EitnyChat', 'Atomic Chat'])('refuses the folder of the desktop app %s', (app) => {
+    expect(() => resolveAtcPaths(linux(), `/home/u/.local/share/${app}/data`)).toThrow(/data folder/)
+  })
+
+  it('refuses a folder that EitnyChat was moved to', () => {
+    const settings = '/home/u/.local/share/chat.eitny.app/settings.json'
+    const env = {
+      ...linux(),
+      readFile: (path: string) =>
+        path === settings ? JSON.stringify({ data_folder: '/mnt/models' }) : undefined,
+    }
+    expect(() => resolveAtcPaths(env, '/mnt/models')).toThrow(/data folder/)
+    expect(resolveAtcPaths(env, '/mnt/other').dataFolder).toBe('/mnt/other')
   })
 })

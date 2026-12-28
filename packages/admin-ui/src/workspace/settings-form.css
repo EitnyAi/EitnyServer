@@ -92,7 +92,7 @@ html :is(.desktop-workspace, .settings-surface) .settings-field-number .settings
   flex-shrink: 0;
 }
 :is(.desktop-workspace, .settings-surface) .settings-field-error {
-  color: var(--atomic-status-error, #b42318);
+  color: var(--eitny-status-error, #b42318);
   font-size: 12px;
   line-height: 18px;
   margin: 6px 0 0;

@@ -53,7 +53,7 @@ export class WorkspaceService {
   private chats: ChatJobs
   private engineDownloads: EngineDownloads
   private reminders: EmailReminders
-  /** The Atomic Chat account and remote access sharing (`account.*`). */
+  /** The EitnyChat account and remote access sharing (`account.*`). */
   readonly account: AccountService
   private readonly shared = new SnapshotCache(() => this.readCore(), { now: Date.now, maxAgeMs: 1000 })
   constructor(private options: WorkspaceServiceOptions) {

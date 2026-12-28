@@ -75,9 +75,9 @@ export const DEFAULT_ATTACHMENTS: AttachmentSettings = {
 }
 export const DEFAULT_ASSISTANT: AssistantProfile = {
   id: 'atomic-chat',
-  name: 'Atomic Chat',
+  name: 'EitnyChat',
   avatar: '*',
   description: '',
-  instructions: 'You are Atomic Chat, a helpful AI assistant.\n\nCurrent date: {{current_date}}',
+  instructions: 'You are EitnyChat, a helpful AI assistant.\n\nCurrent date: {{current_date}}',
   parameters: { temperature: 0.7, top_p: 0.8, top_k: 20, repeat_penalty: 1.12 },
 }

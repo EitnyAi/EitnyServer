@@ -61,7 +61,7 @@ export function AccountSignIn({
   return (
     <SettingsSection
       title="Sign in"
-      description="Sign this server in to your Atomic Chat account to share its API with your devices. Each device pairs once and gets its own key."
+      description="Sign this server in to your EitnyChat account to share its API with your devices. Each device pairs once and gets its own key."
     >
       {step.state === 'failed' && (
         <p className="ew-error account-failed" role="alert">

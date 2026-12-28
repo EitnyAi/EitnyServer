@@ -12,13 +12,13 @@
   white-space: nowrap;
 }
 .status-indicator[data-tone='positive'] {
-  color: var(--atomic-status-running, var(--ew-teal));
+  color: var(--eitny-status-running, var(--ew-teal));
 }
 .status-indicator[data-tone='warning'] {
-  color: var(--atomic-status-starting, var(--ew-muted));
+  color: var(--eitny-status-starting, var(--ew-muted));
 }
 .status-indicator[data-tone='negative'] {
-  color: var(--atomic-status-error, var(--ew-muted));
+  color: var(--eitny-status-error, var(--ew-muted));
 }
 .status-indicator-mark {
   width: 6px;

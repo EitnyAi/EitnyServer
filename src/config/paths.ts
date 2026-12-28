@@ -62,6 +62,19 @@ export function atcPathsFor(dataFolder: string, platform: NodeJS.Platform = proc
   }
 }
 
+/**
+ * The core library guards the folder of the original app, Atomic Chat. EitnyChat keeps its data in a
+ * folder of its own, so the same check runs a second time with EitnyChat's names.
+ */
+function eitnyChatEnv(env: DataFolderEnv): DataFolderEnv {
+  return {
+    ...env,
+    env: { ...env.env, APP_NAME: 'EitnyChat' },
+    exists: () => false,
+    readFile: (path) => env.readFile(path.replace('chat.atomic.app', 'chat.eitny.app')),
+  }
+}
+
 /** `--data-folder` > `ATC_DATA_FOLDER` > the core's CLI default; the app's folder is refused. */
 export function resolveAtcPaths(env: DataFolderEnv, override?: string, cwd?: string): AtcPaths {
   const fromEnv = env.env[ATC_DATA_FOLDER_ENV]
@@ -70,10 +83,15 @@ export function resolveAtcPaths(env: DataFolderEnv, override?: string, cwd?: str
   const folder = cwd ? (env.platform === 'win32' ? win32 : posix).resolve(cwd, selected) : selected
   try {
     assertCliDataFolder(folder, env)
+    assertCliDataFolder(folder, eitnyChatEnv(env))
   } catch (error) {
-    throw new AtcError('ATC_CONFIG_INVALID', (error as Error).message, {
-      hint: 'pass --data-folder with a folder of its own',
-    })
+    throw new AtcError(
+      'ATC_CONFIG_INVALID',
+      (error as Error).message.replace('Atomic Chat application', "desktop app's"),
+      {
+        hint: 'pass --data-folder with a folder of its own',
+      }
+    )
   }
   return atcPathsFor(folder, env.platform)
 }

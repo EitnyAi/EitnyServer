@@ -154,7 +154,7 @@ export async function foundryListing(ctx: CommandContext, query: string): Promis
       ctx.out.line(`No Foundry Local model for ${result.platform}${query ? ` matches "${query}"` : ''}.`)
     for (const m of result.models) {
       ctx.out.line(
-        `${m.name} (${m.model_id})${m.unverified ? ' — Microsoft catalog, not verified by Atomic Chat' : ''}`
+        `${m.name} (${m.model_id})${m.unverified ? ' — Microsoft catalog, not verified by EitnyChat' : ''}`
       )
       for (const v of m.variants) {
         const verdict = foundryVerdictText(v.verdict)
@@ -181,7 +181,7 @@ export async function pullFoundryModel(
   })) as FoundryModelPlan
   const print = () => {
     ctx.out.line(
-      `${plan.name}: ${plan.variant_id} (${variantLabel(plan)})${plan.unverified ? ' — Microsoft catalog, not verified by Atomic Chat' : ''}`
+      `${plan.name}: ${plan.variant_id} (${variantLabel(plan)})${plan.unverified ? ' — Microsoft catalog, not verified by EitnyChat' : ''}`
     )
     ctx.out.line(`Verdict: ${plan.verdict.verdict}${plan.verdict.reason ? ` — ${plan.verdict.reason}` : ''}`)
     ctx.out.line(

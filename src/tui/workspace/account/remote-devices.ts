@@ -10,7 +10,7 @@ import { drawSignIn } from './account-panel.js'
 
 export const REMOTE_TITLE = 'Share with your devices'
 const INTRO =
-  'Devices signed in to your Atomic Chat account can use this server’s models through its API. Each device pairs once and gets its own key.'
+  'Devices signed in to your EitnyChat account can use this server’s models through its API. Each device pairs once and gets its own key.'
 const SIGN_IN = 'Sign in to share this server’s models with your devices.'
 /** Rows the intro needs room for: below this the list keeps them. */
 const INTRO_ROOM = 14

@@ -47,7 +47,7 @@ export async function operationAction(id: string, ctx: ActionContext): Promise<b
     patch({
       overlayReturnFocus: s.overlay === id ? (s.overlayReturnFocus ?? s.focus) : s.focus,
       overlay: id,
-      focus: id === 'help' ? 'support:email' : 'page:server',
+      focus: id === 'help' ? 'support:github' : 'page:server',
     })
     return true
   }

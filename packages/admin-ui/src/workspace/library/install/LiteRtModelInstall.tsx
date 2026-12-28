@@ -74,7 +74,7 @@ export function LiteRtModelInstall({
         if (!pending) onClose()
       }}
     >
-      {model.unverified && <p className="ew-muted">A Hugging Face model: not verified by Atomic Chat.</p>}
+      {model.unverified && <p className="ew-muted">A Hugging Face model: not verified by EitnyChat.</p>}
       {model.gated && (
         <p className="ew-muted">
           A gated model: the server needs HF_TOKEN and its terms accepted on Hugging Face.

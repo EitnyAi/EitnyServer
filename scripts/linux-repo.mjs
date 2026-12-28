@@ -32,7 +32,7 @@ import {
 } from './linux-packaging.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
-const REPO = 'AtomicBot-ai/atomic-server'
+const REPO = 'EitnyAi/EitnyServer'
 const BASE_URL = REPOSITORY.baseUrl
 const PACKAGE_FILE = /^atc_.+\.(deb|rpm)$/
 
@@ -107,7 +107,7 @@ function buildDeb(site, sign) {
   const release = run(
     'apt-ftparchive',
     [
-      ...['-o', 'APT::FTPArchive::Release::Origin=Atomic Chat'],
+      ...['-o', 'APT::FTPArchive::Release::Origin=EitnyChat'],
       ...['-o', 'APT::FTPArchive::Release::Label=atc'],
       ...['-o', 'APT::FTPArchive::Release::Suite=stable'],
       ...['-o', 'APT::FTPArchive::Release::Codename=stable'],

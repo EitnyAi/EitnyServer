@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { canvas, COLORS } from './canvas.js'
-import { atomicHeader, brandHeaderRows } from './brand-header.js'
+import { eitnyHeader, brandHeaderRows } from './brand-header.js'
 import { brandStatus, BRAND_COLORS, drawBrandMark } from './brand-mark.js'
 import { INTRO_WORDMARK, SERVER_WORDMARK } from './brand-lettering.js'
 import { introCanvas } from '../intro/intro-canvas.js'
@@ -67,11 +67,11 @@ it.each([
   [180, 56],
 ])('reserves the complete white header and visible controls at %s×%s', (width, height) => {
   const c = canvas(width!, height!)
-  atomicHeader(c, 'error')
+  eitnyHeader(c, 'error')
   const headerRows = brandHeaderRows(width!, height!)
   if (height! <= 35) {
     expect(headerRows).toBe(3)
-    expect(c.cells[0]!.map((cell) => cell.char).join('')).toContain('ATOMIC SERVER · error')
+    expect(c.cells[0]!.map((cell) => cell.char).join('')).toContain('EITNY SERVER · error')
     expect(
       c.cells
         .slice(1)
@@ -83,7 +83,7 @@ it.each([
     expect(c.cells[4]!.some((cell) => cell.char.trim())).toBe(true)
     if (headerRows === 6) expect(c.cells[5]!.every((cell) => cell.char === ' ')).toBe(true)
     expect(c.cells[headerRows]!.every((cell) => cell.char === ' ')).toBe(true)
-    const title = headerRows === 6 ? SERVER_WORDMARK : ['/ ATOMIC SERVER /']
+    const title = headerRows === 6 ? SERVER_WORDMARK : ['/ EITNY SERVER /']
     for (const row of title)
       expect(c.cells.map((line) => line.map((cell) => cell.char).join('')).join('\n')).toContain(
         row.trimEnd()
@@ -101,7 +101,7 @@ it.each([
     const f = workspaceFrame(createWorkspace(page), width!, height!, 0)
     expect(f.targets.every((target) => target.y >= headerRows)).toBe(true)
     const expected = canvas(width!, height!)
-    atomicHeader(expected)
+    eitnyHeader(expected)
     expect(f.cells.slice(0, headerRows)).toEqual(expected.cells.slice(0, headerRows))
   }
 })

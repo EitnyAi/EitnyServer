@@ -40,16 +40,16 @@ it('closes an open web onboarding when the terminal completes setup and keeps an
   vi.spyOn(workspaceApi, 'operations').mockResolvedValue([...WORKSPACE_OPERATIONS])
   vi.spyOn(workspaceApi, 'execute').mockResolvedValue({} as never)
   render(<WorkspaceApp />)
-  expect(await screen.findByRole('dialog', { name: 'Set up Atomic Server' })).toBeInTheDocument()
+  expect(await screen.findByRole('dialog', { name: 'Set up Eitny Server' })).toBeInTheDocument()
   snapshot = { ...snapshot, setup: { mode: 'manual', complete: true, updated_at: 2 } }
   fireEvent(document, new Event('visibilitychange'))
   await waitFor(() =>
-    expect(screen.queryByRole('dialog', { name: 'Set up Atomic Server' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('dialog', { name: 'Set up Eitny Server' })).not.toBeInTheDocument()
   )
   fireEvent.keyDown(window, { key: 'F1' })
   fireEvent.click(screen.getByRole('button', { name: 'Setup guide' }))
   fireEvent(document, new Event('visibilitychange'))
-  expect(await screen.findByRole('dialog', { name: 'Set up Atomic Server' })).toBeInTheDocument()
+  expect(await screen.findByRole('dialog', { name: 'Set up Eitny Server' })).toBeInTheDocument()
 })
 
 it('updates start/stop status from the other client without resetting the current page or search', async () => {

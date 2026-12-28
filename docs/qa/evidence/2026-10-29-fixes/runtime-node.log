@@ -1,5 +1,5 @@
 
-> @atomicbot-ai/atc@0.2.8 test:runtime-compat
+> @eitnyai/atc@0.2.8 test:runtime-compat
 > vitest run --project runtime-compat
 
 

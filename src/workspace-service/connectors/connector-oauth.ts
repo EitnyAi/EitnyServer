@@ -162,7 +162,7 @@ export class ConnectorOAuth {
           signal: AbortSignal.timeout(15000),
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            client_name: 'Atomic Server',
+            client_name: 'Eitny Server',
             redirect_uris: [redirect],
             grant_types: ['authorization_code', 'refresh_token'],
             response_types: ['code'],
@@ -232,7 +232,7 @@ export class ConnectorOAuth {
             pending.state = 'complete'
             pending.ended_at = Date.now()
             res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' })
-            res.end('Connected. You can return to Atomic Server.')
+            res.end('Connected. You can return to Eitny Server.')
           } catch (error) {
             if (pending.state === 'waiting') {
               pending.state = 'error'
@@ -240,7 +240,7 @@ export class ConnectorOAuth {
               pending.error = error instanceof Error ? error.message : String(error)
             }
             res.writeHead(400, { 'Content-Type': 'text/plain' })
-            res.end('Sign-in failed. Return to Atomic Server for details.')
+            res.end('Sign-in failed. Return to Eitny Server for details.')
           } finally {
             clearTimeout(timer)
             server.close()

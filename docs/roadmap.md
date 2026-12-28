@@ -204,7 +204,7 @@ it never stops the server. The decision and its limits are in
 ```
 ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
 │        ▄▄                                                                                     │
-│   ▄█▄  ██  ▄█▄      Atomic Server                                                             │
+│   ▄█▄  ██  ▄█▄      Eitny Server                                                             │
 │    ▀████████▀       Local models behind an OpenAI-compatible API                              │
 │  ▄▄▄████████▄▄▄                                                                               │
 │  ▀▀▀████████▀▀▀     atc 0.1.0 · core 0.5.1                                                    │
@@ -227,11 +227,11 @@ S stop  R restart  a admin link  r refresh  ←→ screens  ? help  q quit
 ```
 
 - **Welcome:** on every screen, when the terminal has at least 64 columns and 24 rows, a box greets you
-  the way Claude Code does: the Atomic Chat logo in half blocks (the "/" bar brighter, as it lies on top
-  in the real mark), the product name *Atomic Server*, versions, the server's state and the first keys.
+  the way Claude Code does: the EitnyChat logo in half blocks (the "/" bar brighter, as it lies on top
+  in the real mark), the product name *Eitny Server*, versions, the server's state and the first keys.
   Only the terminal's size decides it, never the tab or an overlay, so switching screens moves nothing;
   every screen and overlay fits the 9 lines left under it at 80×24. **Header:** on a smaller terminal,
-  one line instead: `✳ Atomic Server · atc … · core … · server up …` (the GPU joins in iteration 2).
+  one line instead: `✳ Eitny Server · atc … · core … · server up …` (the GPU joins in iteration 2).
   **Tabs:** in the order below; `←`/`→` go round them, `1`–`4` jump, Tab steps. **Status line:** a
   spinner while something runs, else the last thing that happened. **Footer:** only the keys that apply
   now, always visible; `?` lists them all.

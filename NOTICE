@@ -1,8 +1,8 @@
 Atomic Server (atc)
-Copyright 2026 Atomic Chat (https://atomic.chat)
+Copyright 2026 Atomic Chat (https://github.com/EitnyAi/EitnyServer)
 
 This product includes software from Atomic Chat (https://github.com/AtomicBot-ai/Atomic-Chat):
-Copyright 2026 Atomic Chat (https://atomic.chat)
+Copyright 2026 Atomic Chat (https://github.com/EitnyAi/EitnyServer)
 Copyright 2025 Menlo Research (https://menlo.ai)
 licensed under the Apache License, Version 2.0. The files are listed in packages/admin-ui/LIFTED.md
 and carry a "Lifted from Atomic-Chat/..." header.

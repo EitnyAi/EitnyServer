@@ -19,8 +19,6 @@ name: release
 # (workflow_dispatch) on a branch may set allow_unsigned for a dry run without the signing credentials;
 # a tag never does.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       allow_unsigned:
@@ -86,7 +84,7 @@ jobs:
           kind="release"
           if [ "$ATC_ALLOW_UNSIGNED" = 1 ]; then kind="unsigned dry run"; fi
           text="$(printf '%s\n' \
-            "🚀 <b>Atomic Server $(escape "$TAG")</b>: build started ($kind)" \
+            "🚀 <b>Eitny Server $(escape "$TAG")</b>: build started ($kind)" \
             "Ref: <code>$(escape "$GITHUB_REF_NAME")</code> (<code>${GITHUB_SHA:0:7}</code>)" \
             "Started by: $(escape "$GITHUB_ACTOR")" \
             "<a href=\"$run_url\">GitHub Actions</a>")"
@@ -566,7 +564,7 @@ jobs:
         run: |
           escape() { local s="$1"; s="${s//&/\&amp;}"; s="${s//</\&lt;}"; s="${s//>/\&gt;}"; printf '%s' "$s"; }
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          title="Atomic Server $(escape "${TAG:-$GITHUB_REF_NAME}")"
+          title="Eitny Server $(escape "${TAG:-$GITHUB_REF_NAME}")"
           results="$VERSION_RESULT $GATES_RESULT $BUILD_RESULT $PACKAGES_RESULT $MAC_RESULT $WINDOWS_RESULT $DRAFT_RESULT $SMOKE_RESULT $SMOKE_PACKAGES_RESULT $PUBLISH_RESULT $LINUX_REPO_RESULT"
           case "$results" in
             *failure*) head="❌ <b>$title</b>: release workflow failed" ;;

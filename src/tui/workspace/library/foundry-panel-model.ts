@@ -46,7 +46,7 @@ export function foundryModel(p: EnginePanel): {
         `${plan.pending.length} of ${plan.files.length} files to download, ${formatSize(plan.download_bytes)}`,
         'muted'
       )
-      if (plan.unverified) say('A Microsoft catalog model: unverified by Atomic Chat (sizes only).', 'warn')
+      if (plan.unverified) say('A Microsoft catalog model: unverified by EitnyChat (sizes only).', 'warn')
       for (const b of plan.blockers) say(b, 'error')
       if (!plan.blockers.length) add('foundry-download', 'Download', 'Download this variant in the server')
       if (plan.update_available)

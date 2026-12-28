@@ -113,7 +113,7 @@ export class ModelSetups {
     const record = await readDocument<ModelSetup | null>(this.path(id), null)
     if (!record?.plan)
       throw new AtcError('ATC_USAGE', 'No such model setup.', {
-        hint: 'A setup started before this version of Atomic Server is not continued; start it again and the files already downloaded are reused.',
+        hint: 'A setup started before this version of Eitny Server is not continued; start it again and the files already downloaded are reused.',
       })
     return this.view(record)
   }

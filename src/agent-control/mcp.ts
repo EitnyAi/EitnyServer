@@ -53,7 +53,7 @@ export class McpSession {
       return success(id, {
         protocolVersion: requested === '2025-03-26' ? requested : '2025-06-18',
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'atomic-server', version: this.options.version },
+        serverInfo: { name: 'eitny-server', version: this.options.version },
         instructions:
           'Inspect operations first. Plan downloads before installing. Long jobs return operation IDs; inspect or resume them. Secrets and connector programs require explicit server permission.',
       })

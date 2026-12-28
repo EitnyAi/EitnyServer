@@ -35,7 +35,7 @@ export function Cockpit({
       <Eye state={state} />
       <div className="cockpit-main">
         <div className="brand-row">
-          <strong className="ew-brand">ATOMIC SERVER</strong>
+          <strong className="ew-brand">EITNY SERVER</strong>
           <span className={`state-label state-${state}`}>{state === 'stopped' ? 'API stopped' : state}</span>
         </div>
         <button className="endpoint-link" onClick={() => navigate('server')}>

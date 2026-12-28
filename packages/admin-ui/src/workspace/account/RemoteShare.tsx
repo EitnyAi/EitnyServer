@@ -38,7 +38,7 @@ export function RemoteShare({ workspace: w, account }: { workspace: Workspace; a
   return (
     <SettingsSection
       title="Share with your devices"
-      description="Devices signed in to your Atomic Chat account can use this server’s API. Each device pairs once and gets its own key; stopping sharing ends access for all of them."
+      description="Devices signed in to your EitnyChat account can use this server’s API. Each device pairs once and gets its own key; stopping sharing ends access for all of them."
     >
       <SettingsField label="Share this server" hint={accountLine(account)}>
         <input

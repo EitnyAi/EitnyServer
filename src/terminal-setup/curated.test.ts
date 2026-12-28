@@ -20,7 +20,7 @@ it('uses desktop staff-pick order and only offers installable formats', () => {
   expect(() => staffPicks({ picks: [] })).toThrow('empty')
   expect(() => staffPicks(null)).toThrow('could not')
 })
-it('puts matching Atomic Chat quants first and deduplicates search sources', () => {
+it('puts matching EitnyChat quants first and deduplicates search sources', () => {
   const rows = [
     { id: 'popular/Qwen', downloads: 900 },
     { id: 'AtomicChat/Qwen', downloads: 1 },
@@ -61,7 +61,7 @@ it('opens a useful default list immediately when the network stalls, then refres
     await rm(dir, { recursive: true, force: true })
   }
 })
-it('queries the Atomic Chat author separately so download popularity cannot hide its quants', async () => {
+it('queries the EitnyChat author separately so download popularity cannot hide its quants', async () => {
   const urls: URL[] = []
   const request = (async (input: unknown) => {
     const url = new URL(String(input))

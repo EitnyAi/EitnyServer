@@ -4,7 +4,7 @@ import { floatingDownloadBounds } from './downloads/download-layout.js'
 import { dimBackdrop } from './draw/backdrop.js'
 import { drawConfigChoice } from './server/settings-panel.js'
 import { drawFloatingDownloads } from './downloads/floating-downloads.js'
-import { atomicHeader, brandHeaderRows, workspaceHeaderRows } from './draw/brand-header.js'
+import { eitnyHeader, brandHeaderRows, workspaceHeaderRows } from './draw/brand-header.js'
 import { brandStatus } from './draw/brand-mark.js'
 import { shellLayout } from './navigation/shell-layout.js'
 import { drawServerChoice } from './server/server-settings.js'
@@ -43,7 +43,7 @@ export function workspaceFrame(
   c.contentTop = Math.max(brandHeaderRows(width, height), downloads ? downloads.y + downloads.height + 1 : 0)
   const focus = s.hover || s.focus
   if (width < 54 || height < 20) {
-    text(c, 1, 1, 'ATOMIC SERVER', COLORS.accent, width - 2, undefined, true)
+    text(c, 1, 1, 'EITNY SERVER', COLORS.accent, width - 2, undefined, true)
     wrap('Expand to at least 54 columns and 20 rows. Ctrl+Q closes the console.', width - 2).forEach((r, i) =>
       text(c, 1, 3 + i, r)
     )
@@ -51,7 +51,7 @@ export function workspaceFrame(
   }
   const onboarding = s.page === 'welcome' || s.page === 'setup'
   const shell = shellLayout(width, height, workspaceHeaderRows(c))
-  atomicHeader(
+  eitnyHeader(
     c,
     brandStatus(s.workspace?.eye),
     seconds,
@@ -102,7 +102,7 @@ export function workspaceFrame(
       const rows = messages
         .filter((m) => m.role !== 'system')
         .flatMap((m) => [
-          m.role === 'user' ? 'YOU' : 'ATOMIC',
+          m.role === 'user' ? 'YOU' : 'EITNY',
           ...wrap(
             messageText(m.content) || (s.generating || s.otherTurn ? 'Generating…' : 'No text returned.'),
             bodyWidth - 2
@@ -120,7 +120,7 @@ export function workspaceFrame(
             x,
             y + i,
             r,
-            r === 'YOU' ? COLORS.accent : r === 'ATOMIC' ? COLORS.accentLight : COLORS.text,
+            r === 'YOU' ? COLORS.accent : r === 'EITNY' ? COLORS.accentLight : COLORS.text,
             bodyWidth
           )
         )

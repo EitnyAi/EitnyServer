@@ -8,7 +8,7 @@ import { AccountSignIn } from './AccountSignIn'
 import './account.css'
 
 /**
- * Account → Overview: the Atomic Chat account this server is signed in to, or the way to sign it in.
+ * Account → Overview: the EitnyChat account this server is signed in to, or the way to sign it in.
  * Nothing at all while accounts are off on the server (`account.enabled`).
  */
 export function AccountOverview({
@@ -25,7 +25,7 @@ export function AccountOverview({
   const email = account.user?.email ?? ''
   return (
     <>
-      <SettingsSection title="Atomic Chat account" description={accountLine(account)}>
+      <SettingsSection title="EitnyChat account" description={accountLine(account)}>
         <div className="settings-item">
           <strong>Email</strong>
           <span className="settings-value">{email}</span>

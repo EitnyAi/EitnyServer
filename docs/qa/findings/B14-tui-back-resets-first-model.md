@@ -3,7 +3,7 @@
 - **Status:** Fixed locally on `ec52295` plus uncommitted TUI fixes; see [fix validation](../sessions/2026-10-29-tui-fixes.md).
 - **Priority:** P2.
 - **Session:** [Pass 05](../sessions/2026-10-29-pass-05-tui.md).
-- **Build:** Atomic Server 0.2.8, core 0.19.1, binary `add2a30be85b`, macOS arm64, 120×40 PTY. [Identity](../evidence/2026-10-29-pass-05-tui/build-identity.json).
+- **Build:** Eitny Server 0.2.8, core 0.19.1, binary `add2a30be85b`, macOS arm64, 120×40 PTY. [Identity](../evidence/2026-10-29-pass-05-tui/build-identity.json).
 - **Related finding:** B01's web path is fixed; this is the independent terminal state transition.
 
 ## Reproduce

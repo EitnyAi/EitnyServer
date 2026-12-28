@@ -73,7 +73,7 @@ describe('migrateConfig', () => {
 
   it.each([
     [
-      'the stored old default (off) is dropped, so accounts come on',
+      'the stored old default (off) is dropped, and the default applies',
       { version: 7, api: { port: 9 }, account: { enabled: false } },
       { api: { port: 9 } },
     ],
@@ -85,7 +85,9 @@ describe('migrateConfig', () => {
     ['a file without it is left as it was', { version: 7, api: { port: 9 } }, { api: { port: 9 } }],
   ])('7 → 8: %s', (_name, from, to) => {
     expect(migrateConfig(from)).toEqual({ raw: { version: CONFIG_VERSION, ...to }, migratedFrom: 7 })
-    expect(validateConfig(migrateConfig(from).raw).config.account.enabled).toBe(true)
+    // Accounts belong to the original authors' service: off unless the file turns them on.
+    const { account } = to as { account?: { enabled: boolean } }
+    expect(validateConfig(migrateConfig(from).raw).config.account.enabled).toBe(account?.enabled ?? false)
   })
 
   it.each([0, 1337, 8000])('keeps port %i and upgrades the saved follow-server endpoint', (port) => {

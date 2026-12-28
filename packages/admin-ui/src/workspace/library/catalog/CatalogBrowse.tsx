@@ -88,7 +88,7 @@ export function CatalogBrowse({
   const [expanded, setExpanded] = useState('')
   const [liked, setLiked] = useState<string[]>(() => {
     try {
-      return modelLikes(localStorage.getItem('atomic-server-model-likes'))
+      return modelLikes(localStorage.getItem('eitny-server-model-likes'))
     } catch {
       return []
     }
@@ -241,7 +241,7 @@ export function CatalogBrowse({
             const next = toggleLike(liked, id)
             setLiked(next)
             try {
-              localStorage.setItem('atomic-server-model-likes', JSON.stringify(next))
+              localStorage.setItem('eitny-server-model-likes', JSON.stringify(next))
             } catch {
               /* Storage can be unavailable. */
             }

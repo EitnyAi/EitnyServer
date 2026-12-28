@@ -5,7 +5,7 @@ import { initialCatalogFilters } from './catalog-models'
 import type { CatalogFilters } from './catalog-models'
 import { record } from '../../types'
 
-export const CATALOG_PREFERENCES_KEY = 'atomic-server-catalog'
+export const CATALOG_PREFERENCES_KEY = 'eitny-server-catalog'
 export interface CatalogSelection {
   category: string
   format: CatalogFormat

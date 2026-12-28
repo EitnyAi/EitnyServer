@@ -38,10 +38,10 @@ it.each([
   [80, 24],
   [88, 32],
   [120, 36],
-])('fits Atomic Server branding at %s×%s', (width, height) => {
+])('fits Eitny Server branding at %s×%s', (width, height) => {
   const c = introCanvas(width!, height!, 1.2, false, 'Press any key')
   const shown = c.cells.map((row) => row.map((cell) => cell.char).join('')).join('\n')
-  const title = width! >= 88 ? INTRO_WORDMARK : width! >= 75 ? SERVER_WORDMARK : ['A T O M I C   S E R V E R']
+  const title = width! >= 88 ? INTRO_WORDMARK : width! >= 75 ? SERVER_WORDMARK : ['E I T N Y   S E R V E R']
   for (const line of title) expect(shown).toContain(line.trimEnd())
   expect(shown).not.toContain('C H A T')
   expect(c.targets.every((target) => target.y + target.height <= height!)).toBe(true)

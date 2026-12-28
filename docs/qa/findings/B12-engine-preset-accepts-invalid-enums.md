@@ -3,7 +3,7 @@
 - **Status:** Fixed — verified by regression tests in this change. See the [fix validation session](../sessions/2026-10-29-fixes.md).
 - **Priority:** P2.
 - **First observed:** [2026-10-29, pass 04](../sessions/2026-10-29-pass-04.md).
-- **Environment:** Atomic Server 0.2.8 / core 0.19.1, build `609ce03db0f1`, admin build `8c7fb29570b81ff1`; macOS 26.6.2 arm64; llama.cpp upstream b11946; interactive browser and actual engine process checks.
+- **Environment:** Eitny Server 0.2.8 / core 0.19.1, build `609ce03db0f1`, admin build `8c7fb29570b81ff1`; macOS 26.6.2 arm64; llama.cpp upstream b11946; interactive browser and actual engine process checks.
 
 ## Reproduce
 

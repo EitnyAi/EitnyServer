@@ -5,7 +5,7 @@
     | Assistant, skills & tools                  |
     |                                            |]
 │   | Assistant                                  |
-│  S|  (o) Atomic Chat                           |
+│  S|  (o) EitnyChat                           |
     |  ( ) No assistant                          |
 │   | Skills                                     |
 │Pla|  [ ] qa-pass06-00                          |

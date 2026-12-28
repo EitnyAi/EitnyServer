@@ -165,12 +165,12 @@ describe('applyUpdate', () => {
       exec: async (_c, args) => {
         if (args[0] === '-dv')
           return ok({
-            stderr: `TeamIdentifier=${String(args[2]).includes('download') ? 'MALLORY' : 'ATOMIC'}\n`,
+            stderr: `TeamIdentifier=${String(args[2]).includes('download') ? 'MALLORY' : 'EITNY'}\n`,
           })
         return args[0] === '--version' ? ok({ stdout: '0.2.0\n' }) : ok()
       },
     })
-    await expect(applyUpdate(d)).rejects.toThrow('not signed by team ATOMIC')
+    await expect(applyUpdate(d)).rejects.toThrow('not signed by team EITNY')
     expect(d.f.files.get(BIN)).toBe('old')
   })
 

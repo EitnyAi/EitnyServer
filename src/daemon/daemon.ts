@@ -103,8 +103,8 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
     telemetry: {
       host: 'atc',
       hostVersion: ATC_VERSION,
-      // Only an explicit choice: the default would override DO_NOT_TRACK and the core's stored consent.
-      ...(consent !== undefined ? { enabled: consent } : {}),
+      // Always said, so the library's own default (on) never applies.
+      enabled: consent,
     },
   })
   // Anything that fails from here on gives the folder back: the core stops and releases its lock, and

@@ -1,4 +1,4 @@
-/** Public API port for a new Atomic Server profile. */
+/** Public API port for a new Eitny Server profile. */
 export const DEFAULT_API_PORT = 1339
 
 /** Paths the SPA calls, in one place on both sides. */

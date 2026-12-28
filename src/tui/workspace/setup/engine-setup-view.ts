@@ -70,14 +70,14 @@ function planLinesOf(plan: NonNullable<NonNullable<SetupView['path']>['plan']>):
       plan.present
         ? 'The file is downloaded already.'
         : `${plan.file.path}, ${formatSize(plan.download_bytes)}`,
-      ...(plan.unverified ? ['A Hugging Face model: not verified by Atomic Chat.'] : []),
+      ...(plan.unverified ? ['A Hugging Face model: not verified by EitnyChat.'] : []),
     ]
   if ('variant_id' in plan)
     return [
       `${plan.name}: ${plan.variant_id} (${variantLabel(plan)})`,
       `Verdict: ${foundryVerdictText(plan.verdict)}`,
       `${plan.pending.length} of ${plan.files.length} files, ${formatSize(plan.download_bytes)}`,
-      ...(plan.unverified ? ['A Microsoft catalog model: unverified by Atomic Chat.'] : []),
+      ...(plan.unverified ? ['A Microsoft catalog model: unverified by EitnyChat.'] : []),
     ]
   return [plan.repository, `Download: ${formatSize(plan.download_bytes)}`]
 }

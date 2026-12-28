@@ -74,7 +74,7 @@ it('keeps the runtime refusal when the engine source is unavailable', async () =
 
 it('stops if the legacy core cannot identify the active build', async () => {
   await expect(checkFoundryRuntime(legacyCore(undefined), variant, '2.4.0')).rejects.toThrow(
-    'A newer Atomic Chat core is needed'
+    'A newer EitnyChat core is needed'
   )
 })
 

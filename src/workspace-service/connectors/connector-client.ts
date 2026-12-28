@@ -27,7 +27,7 @@ export async function withConnector<T>(
       await transport.send('initialize', {
         protocolVersion: '2025-03-26',
         capabilities: {},
-        clientInfo: { name: 'Atomic Server', version: '0.1.0' },
+        clientInfo: { name: 'Eitny Server', version: '0.1.0' },
       })
     )
     if (!['2024-11-05', '2025-03-26', '2025-06-18'].includes(String(initialized['protocolVersion'])))

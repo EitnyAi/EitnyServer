@@ -96,14 +96,14 @@ export async function litertListing(ctx: CommandContext, op: 'models.catalog' | 
       )
     if (result.huggingface_unavailable)
       ctx.out.note(
-        `Hugging Face is not reachable now (${result.huggingface_error ?? ''}): Atomic Chat's list only`
+        `Hugging Face is not reachable now (${result.huggingface_error ?? ''}): EitnyChat's list only`
       )
     if (!result.models.length)
       ctx.out.line(`No LiteRT-LM model for ${result.platform}${query ? ` matches "${query}"` : ''}.`)
     for (const m of result.models) {
       const gated = m.gated ? 'gated: needs HF_TOKEN' : ''
       const about = m.unverified
-        ? ` — ${['Hugging Face, not verified by Atomic Chat', gated].filter(Boolean).join(', ')}`
+        ? ` — ${['Hugging Face, not verified by EitnyChat', gated].filter(Boolean).join(', ')}`
         : ` — ${[m.license, gated].filter(Boolean).join(', ')}`
       ctx.out.line(m.unverified ? `${m.model_id}${about}` : `${m.name} (${m.model_id})${about}`)
       for (const v of m.variants) {
@@ -137,7 +137,7 @@ export async function pullLiteRtModel(
   })) as LiteRtModelPlan
   const print = () => {
     ctx.out.line(
-      `${plan.name}: ${plan.variant_id} (${liteRtVariantLabel(plan)})${plan.unverified ? ' — Hugging Face, not verified by Atomic Chat' : ''}`
+      `${plan.name}: ${plan.variant_id} (${liteRtVariantLabel(plan)})${plan.unverified ? ' — Hugging Face, not verified by EitnyChat' : ''}`
     )
     ctx.out.line(`Verdict: ${liteRtVerdictText(plan.verdict)}`)
     ctx.out.line(

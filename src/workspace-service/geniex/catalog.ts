@@ -63,7 +63,7 @@ async function hfCandidate(
       kind: 'gguf',
       task: 'chat',
       license: tree.cardData?.license ?? '',
-      description: 'Hugging Face · not verified by Atomic Chat',
+      description: 'Hugging Face · not verified by EitnyChat',
       context_length: 4096,
       tools: false,
       reasoning: false,

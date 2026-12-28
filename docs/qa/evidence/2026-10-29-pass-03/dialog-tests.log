@@ -1,5 +1,5 @@
 
-> @atomicbot-ai/atc-admin-ui@0.1.0 test
+> @eitnyai/atc-admin-ui@0.1.0 test
 > vitest run src/workspace/chat/ChatDialogs.test.tsx
 
 

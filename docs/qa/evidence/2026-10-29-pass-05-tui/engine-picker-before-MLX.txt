@@ -6,7 +6,7 @@
                                                          b11946 / macos-arm64 · Installed
              │  Playground           │                   llama.cpp TurboQuant                                      =]
 │    [=]    ││                       │                   b10298-2.1.0 / macos-arm64 · Installed
-│  Server   ││ | Chat                │                   Atomic Prism
+│  Server   ││ | Chat                │                   Eitny Prism
              │   Images              │                   prism-b10826-c9c34bc / macos-arm64 · Installed
 │    >_     ││   Videos              │                   Foundry Local
 │Playground ││                       │                   v2.1.0 / macos-arm64 · Installed

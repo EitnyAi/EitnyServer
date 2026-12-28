@@ -30,14 +30,14 @@ it.each([
   render(
     <SetupWizard workspace={workspace} onClose={vi.fn()} onOpenGoal={vi.fn()} onDestination={onDestination} />
   )
-  fireEvent.click(screen.getByRole('dialog', { name: 'Set up Atomic Server' }).parentElement!)
+  fireEvent.click(screen.getByRole('dialog', { name: 'Set up Eitny Server' }).parentElement!)
   expect(screen.getByRole('heading', { name: 'Permissions' })).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Continue', exact: true }))
   await userEvent.click(screen.getByRole('button', { name: 'Continue', exact: true }))
   await userEvent.click(screen.getByRole('button', { name: 'Continue', exact: true }))
   await userEvent.click(screen.getByRole('button', { name: new RegExp(label!) }))
   expect(screen.getByRole('heading', { name: 'Getting your model ready' })).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('dialog', { name: 'Set up Atomic Server' }).parentElement!)
+  fireEvent.click(screen.getByRole('dialog', { name: 'Set up Eitny Server' }).parentElement!)
   expect(screen.getByRole('region', { name: 'Minesweeper' })).toBeInTheDocument()
   const game = within(screen.getByRole('region', { name: 'Minesweeper' }))
   await userEvent.click(game.getByRole('gridcell', { name: 'Row 1, column 1, hidden' }))

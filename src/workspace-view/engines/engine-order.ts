@@ -25,7 +25,7 @@ const ORDER = [
 const NAMES: Readonly<Record<string, string>> = {
   'llamacpp-upstream': 'llama.cpp',
   'llamacpp': 'llama.cpp TurboQuant',
-  'atomic-prism': 'Atomic Prism',
+  'atomic-prism': 'Eitny Prism',
   'mlx': 'MLX',
   'vllm': 'vLLM',
   'sglang': 'SGLang',

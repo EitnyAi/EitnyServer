@@ -1,5 +1,5 @@
 /**
- * The Atomic Chat account API (repository atomic-chat-backend, `api.atomic.chat`): one call shape for
+ * The EitnyChat account API (repository atomic-chat-backend, `api.atomic.chat`): one call shape for
  * sign-in, the session and remote access. Wire format only; what the calls mean lives in the session and
  * the remote host. A body is read only as JSON for its `error` code and the few numbers the flows need:
  * its `detail` text is never shown, so nothing the backend echoes reaches a log.

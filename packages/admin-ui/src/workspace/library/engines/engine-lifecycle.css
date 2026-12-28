@@ -84,7 +84,7 @@
 }
 .engine-feedback.error,
 .engine-overview [role='alert'] {
-  color: var(--atomic-status-error);
+  color: var(--eitny-status-error);
 }
 .engine-versions {
   margin-top: 20px;

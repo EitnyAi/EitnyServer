@@ -58,7 +58,7 @@ export async function createWorkspaceClient(options: WorkspaceServiceOptions): P
       if (admin) return admin
       const latest = await readDaemonRecord(options.paths.daemonRecord)
       if (latest?.instance_id !== options.link.endpoint.instanceId || !latest.admin_url)
-        throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Atomic Server is not running for this data folder.', {
+        throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Eitny Server is not running for this data folder.', {
           details: options.paths.dataFolder,
           hint: 'start it with `atc start`',
         })
@@ -87,7 +87,7 @@ export async function createWorkspaceClient(options: WorkspaceServiceOptions): P
       } catch (error) {
         if (isConnectionRefused(error)) {
           admin = undefined
-          throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Atomic Server is not running for this data folder.', {
+          throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Eitny Server is not running for this data folder.', {
             details: options.paths.dataFolder,
             hint: 'start it with `atc start`',
           })
@@ -144,7 +144,7 @@ export async function createWorkspaceClient(options: WorkspaceServiceOptions): P
         })
       // The account and its device keys live in the server process; a copy here would drift from it.
       if (operation.startsWith('account.'))
-        throw new AtcError('ATC_USAGE', 'Enable the web admin to use the Atomic Chat account.', {
+        throw new AtcError('ATC_USAGE', 'Enable the web admin to use the EitnyChat account.', {
           hint: 'atc config set admin.autoStart true, then restart the server.',
         })
       return service.execute(operation, input)

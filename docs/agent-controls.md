@@ -1,6 +1,6 @@
 # Server control from an agent
 
-The terminal, web admin and agent commands control the same Atomic Server data folder. Add the same
+The terminal, web admin and agent commands control the same Eitny Server data folder. Add the same
 `--data-folder /absolute/path` flag to each command when using an isolated installation.
 
 ## Discovery and execution

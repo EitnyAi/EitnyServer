@@ -133,7 +133,7 @@ describe('shared workspace structure', () => {
     render(<WorkspaceApp />)
     await screen.findByRole('navigation', { name: 'Main' })
     if (opens) {
-      const dialog = within(screen.getByRole('dialog', { name: 'Set up Atomic Server' }))
+      const dialog = within(screen.getByRole('dialog', { name: 'Set up Eitny Server' }))
       await waitFor(() => expect(execute).toHaveBeenCalledWith('models.catalog', { category: 'text' }))
       expect(execute).toHaveBeenCalledWith('engines.list')
       expect(dialog.getByRole('button', { name: 'Skip setup' })).toBeInTheDocument()

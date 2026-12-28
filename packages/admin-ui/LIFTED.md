@@ -2,7 +2,7 @@
 
 Files copied from the desktop app (`Atomic-Chat`, commit `f71e2280b`) so they can be lifted again 1:1 later.
 Every source file carries a header comment `// Lifted from Atomic-Chat/<path> @ f71e2280b; adapted: <what changed>`;
-the JSON configs and `eslint.config.js` are listed here only. They are Apache-2.0, Copyright Atomic Chat and
+the JSON configs and `eslint.config.js` are listed here only. They are Apache-2.0, Copyright EitnyChat and
 Menlo Research, as the rest of this repository; the attribution is in the root `NOTICE`.
 
 | Here                                  | From                                          | Adapted                                                                  |
@@ -36,7 +36,7 @@ The following flow adaptations use the owner's local `atomic-chat-ui` redesign (
 | `src/workspace/WorkspaceNavigation.tsx` | `web-app/src/components/left-sidebar/NavigationRail.tsx`, `containers/ServerSidebar.tsx`, `SettingsMenu.tsx` | Server sections and a secondary Playground |
 | `../../src/contract/desktop-flows.ts` | `Atomic-Chat/web-app/src/constants/integrations.ts` @ `5043013` | Agent names/order shared with TUI; existing Claude wire ID retained |
 
-The intro logo `src/workspace/intro/atomic-logo.png` is copied from the selected desktop redesign's `web-app/public/images/transparent-logo.png` at `c9fa1e66` plus local preview changes.
+The intro logo `src/workspace/intro/eitny-logo.png` is copied from the selected desktop redesign's `web-app/public/images/transparent-logo.png` at `c9fa1e66` plus local preview changes.
 
 Cloud connection cards and their editor in `src/workspace/library/cloud/CloudProviders.tsx` follow
 `web-app/src/preview/onboarding/Onboarding.tsx` at `1c01e2a`, with real server validation replacing the

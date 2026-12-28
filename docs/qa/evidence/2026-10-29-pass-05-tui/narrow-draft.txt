@@ -1,7 +1,7 @@
 
     ___ _ ___
    _\ \| |/ /_
-  [_  (X)(X) _]   / ATOMIC SERVER /
+  [_  (X)(X) _]   / EITNY SERVER /
     / /| |\ \
              │  Playground           │                                    [=]
 │    [=]    │┃                       │

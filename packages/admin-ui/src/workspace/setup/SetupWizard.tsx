@@ -115,7 +115,7 @@ export function SetupWizard({
         hidden={choosingEngine}
         role="dialog"
         aria-modal="true"
-        aria-label="Set up Atomic Server"
+        aria-label="Set up Eitny Server"
       >
         <header className="workspace-status-header desktop-topbar">
           <WorkspaceBrand />

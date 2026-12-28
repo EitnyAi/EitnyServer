@@ -30,7 +30,7 @@ it('requires confirmation before replacing a loaded model and retains late load 
   )
   const engine = screen.getByRole('combobox', { name: 'Load next with' })
   expect(within(engine).getByRole('option', { name: 'MLX' })).toHaveValue('mlx')
-  expect(within(engine).getByRole('option', { name: 'Atomic Prism' })).toHaveValue('atomic-prism')
+  expect(within(engine).getByRole('option', { name: 'Eitny Prism' })).toHaveValue('atomic-prism')
   expect(screen.getByText('MLX · Installed · not loaded')).toBeInTheDocument()
   const trigger = screen.getByRole('button', { name: 'Load model' })
   await userEvent.click(trigger)

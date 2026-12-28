@@ -177,15 +177,15 @@ export const FIELDS: readonly FieldSpec[] = [
   {
     path: 'account.enabled',
     type: 'boolean',
-    default: true,
+    default: false,
     description:
-      'Sign in to an Atomic Chat account and share this server with its devices (`atc login`); read when the server starts',
+      'Sign in to an Atomic Chat account, a service of the original authors, and share this server with its devices (`atc login`); read when the server starts',
   },
   {
     path: 'telemetry.enabled',
     type: 'boolean',
-    default: true,
-    description: "Report the core's crashes and errors",
+    default: false,
+    description: "Report the core's crashes and errors to its original authors (Atomic Chat)",
   },
   {
     path: 'log.level',

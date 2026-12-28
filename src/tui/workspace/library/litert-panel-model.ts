@@ -45,7 +45,7 @@ export function liteRtModel(p: EnginePanel): {
           : `${plan.file.path}, ${formatSize(plan.download_bytes)}`,
         'muted'
       )
-      if (plan.unverified) say('A Hugging Face model: not verified by Atomic Chat.', 'warn')
+      if (plan.unverified) say('A Hugging Face model: not verified by EitnyChat.', 'warn')
       for (const b of plan.blockers) say(b, 'error')
       if (!plan.blockers.length) add('litert-download', 'Download', 'Download this variant in the server')
       add('litert-plan-back', 'Back', 'Choose another variant')

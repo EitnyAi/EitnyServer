@@ -60,7 +60,7 @@ export interface FoundryModelRow {
   name: string
   summary: string
   license: string | null
-  /** A catalog model: files without sha256, not checked by Atomic Chat. */
+  /** A catalog model: files without sha256, not checked by EitnyChat. */
   unverified: boolean
   context_length?: number
   tools?: boolean

@@ -64,7 +64,7 @@ html:not(.dark) .desktop-workspace .first-run {
   border-radius: 8px;
 }
 .first-run-steps [aria-current='step'] {
-  background: var(--atomic-focus);
+  background: var(--eitny-focus);
   color: var(--ew-teal);
   font-weight: 600;
 }
@@ -125,10 +125,10 @@ html:not(.dark) .desktop-workspace .first-run {
   color: var(--ew-text);
 }
 .desktop-workspace .first-run .ew-button:focus-visible {
-  outline: 2px solid var(--atomic-focus-ring);
+  outline: 2px solid var(--eitny-focus-ring);
 }
 .first-run .directory-row:focus-visible {
-  outline: 2px solid var(--atomic-focus-ring);
+  outline: 2px solid var(--eitny-focus-ring);
   outline-offset: -3px;
 }
 .first-run .cloud-provider-grid {

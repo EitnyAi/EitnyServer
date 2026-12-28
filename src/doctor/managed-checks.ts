@@ -114,7 +114,7 @@ export const MANAGED_CHECKS: Check[] = [
     if (!distribution)
       return {
         status: 'warn',
-        message: 'Atomic Chat’s WSL distribution is not imported yet',
+        message: 'EitnyChat’s WSL distribution is not imported yet',
         hint: 'atc engines install <engine> imports it',
       }
     return {

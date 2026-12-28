@@ -11,12 +11,12 @@ publishes a GitHub release with the installers as assets, and then brings the ap
 
 ## Repository rename
 
-Source and releases use `AtomicBot-ai/atomic-server` (see the
+Source and releases use `EitnyAi/EitnyServer` (see the
 [rename decision](decisions/2026-10-29-rename-the-repository-to-atomic-server.md)). For the transition:
 
 1. Let active release runs finish, then rename the existing GitHub repository from `eye-cli` to
    `atomic-server` in its settings. Do not create a replacement repository.
-2. Update local clones with `git remote set-url origin git@github.com:AtomicBot-ai/atomic-server.git`.
+2. Update local clones with `git remote set-url origin git@github.com:EitnyAi/EitnyServer.git`.
    Check external integrations and Actions or reusable workflow callers that name the old repository;
    GitHub does not redirect those workflow references.
 3. Land the address changes and run `npm run verify` before publishing the next release. Verify that
@@ -81,7 +81,7 @@ branch. One run at a time (`concurrency: release`):
    and checks the signatures. See [Linux packages](#linux-packages-and-the-repository).
 7. **draft** — names the assets, writes `SHA256SUMS` **after** signing (over the binaries, the packages,
    the installers and the license files), attests build provenance for every binary and package (`gh
-   attestation verify <file> -R AtomicBot-ai/atomic-server` checks it), attaches `LICENSE`, `NOTICE`,
+   attestation verify <file> -R EitnyAi/EitnyServer` checks it), attaches `LICENSE`, `NOTICE`,
    `THIRD_PARTY_NOTICES.md`, and creates a draft release.
 8. **smoke** — on each native runner: downloads the draft's assets, serves them on loopback, installs with
    the real installer (`ATC_DOWNLOAD_BASE`), checks `--version`, starts, queries and stops a server, and
@@ -128,7 +128,7 @@ environment `packages` (deployment tags `v*` only): `PACKAGES_S3_ACCESS_KEY_ID`,
 account). Windows signing needs no secret: the environment `codesign` holds the variables
 `AZURE_CLIENT_ID` (the Entra app registration that may sign), `AZURE_TENANT_ID`, `AZURE_KEY_VAULT` (the
 vault's name) and `AZURE_CODESIGN_CERT` (the certificate's name in it). The app registration trusts
-GitHub's OIDC tokens for `repo:AtomicBot-ai/atomic-server:environment:codesign` (a federated credential)
+GitHub's OIDC tokens for `repo:EitnyAi/EitnyServer:environment:codesign` (a federated credential)
 and holds Key Vault Crypto User and Key Vault Certificate User on the vault; renaming the repository or
 the environment breaks that subject. The `SM_*` secrets of the former DigiCert KeyLocker signing are no
 longer read. A missing secret or variable fails the run. Only a run by hand on a branch with

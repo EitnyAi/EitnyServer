@@ -26,9 +26,9 @@ import { versionCommand } from './system/version.js'
 
 export const ROOT = defineCommand({
   name: 'atc',
-  summary: 'Atomic Server',
+  summary: 'Eitny Server',
   description:
-    'Atomic Server keeps models on this machine and serves them over an OpenAI-compatible API; atc is its command. Install an engine, pull a model, run it — and manage it all from here, the terminal UI (bare `atc` on a terminal) or the local web admin.',
+    'Eitny Server keeps models on this machine and serves them over an OpenAI-compatible API; atc is its command. Install an engine, pull a model, run it — and manage it all from here, the terminal UI (bare `atc` on a terminal) or the local web admin.',
   subcommands: [
     controlCommand,
     setupCommand,

@@ -29,7 +29,7 @@
 }
 .engine-directory-status[data-installed='true'] {
   color: var(--ew-teal);
-  background: var(--atomic-focus, var(--ew-raised));
+  background: var(--eitny-focus, var(--ew-raised));
 }
 .engine-directory-item > svg {
   color: var(--ew-muted);
@@ -37,7 +37,7 @@
 .engine-directory-error {
   margin: 0;
   padding: 0 16px 12px;
-  color: var(--atomic-status-error, #efa99d);
+  color: var(--eitny-status-error, #efa99d);
   font-size: 12px;
   overflow-wrap: anywhere;
 }

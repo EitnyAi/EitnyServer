@@ -1,6 +1,6 @@
 /**
  * LiteRT-LM's curated model list — `atomic-chat-conf/models/litert-lm-models.json` (spec
- * `litert-lm-models`, "Курированный список моделей публикуется в conf"): the models Atomic Chat checked
+ * `litert-lm-models`, "Курированный список моделей публикуется в conf"): the models EitnyChat checked
  * (each variant's `.litertlm` file with its size and sha256, pinned to a commit) and the rules for the
  * Hugging Face models shown after them (the organisations, and the backends each platform may offer).
  * Parsing is strict by field and soft by entry: a variant with a backend, NPU target or platform this

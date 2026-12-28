@@ -87,7 +87,7 @@ export async function attachCore(options: AttachOptions): Promise<CoreLink> {
     else if (!options.launch) {
       // A core holding the lock without a published port is starting: wait for it, don't call it gone.
       if ((await inspectLock(layout)).kind !== 'owned')
-        throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Atomic Server is not running for this data folder.', {
+        throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Eitny Server is not running for this data folder.', {
           details: paths.dataFolder,
           hint: 'start it with `atc start`',
         })
@@ -124,7 +124,7 @@ export async function attachCore(options: AttachOptions): Promise<CoreLink> {
 }
 
 function foreignCoreError(pid: number, version: string): AtcError {
-  return new AtcError('ATC_DAEMON_FOREIGN', 'The data folder is owned by a core that is not Atomic Server.', {
+  return new AtcError('ATC_DAEMON_FOREIGN', 'The data folder is owned by a core that is not Eitny Server.', {
     details: `pid ${pid}, core ${version} — probably \`atomic-chat-core\`'s own CLI`,
     hint: 'stop it (`atomic-chat-core shutdown`) or use a separate --data-folder',
   })

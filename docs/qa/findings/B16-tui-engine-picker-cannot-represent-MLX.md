@@ -3,7 +3,7 @@
 - **Status:** Fixed locally and verified — [follow-up fix validation](../sessions/2026-10-29-tui-follow-up-fixes.md).
 - **Priority:** P2.
 - **Session:** [Pass 05](../sessions/2026-10-29-pass-05-tui.md).
-- **Build:** Atomic Server 0.2.8, core 0.19.1, binary `add2a30be85b`, macOS arm64, 120×40 PTY. [Identity](../evidence/2026-10-29-pass-05-tui/build-identity.json).
+- **Build:** Eitny Server 0.2.8, core 0.19.1, binary `add2a30be85b`, macOS arm64, 120×40 PTY. [Identity](../evidence/2026-10-29-pass-05-tui/build-identity.json).
 
 ## Reproduce
 

@@ -167,13 +167,13 @@ it('merges a durable engine job with its transient progress, retains only comple
     id: 'engine',
     taskId: 'engine',
     kind: 'engine',
-    name: 'Atomic Prism',
+    name: 'Eitny Prism',
     stage: 'downloading',
     transferred: 50,
     total: 100,
   }
   expect(downloadRows([], [progress, job])).toMatchObject([
-    { id: 'engine', name: 'Atomic Prism', owner: 'download', transferred: 50 },
+    { id: 'engine', name: 'Eitny Prism', owner: 'download', transferred: 50 },
   ])
   const completed = { ...job, stage: 'ready', transferred: 100 }
   expect(downloadRows([], [progress, completed])).toEqual([])

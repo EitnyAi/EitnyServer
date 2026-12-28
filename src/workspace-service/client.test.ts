@@ -181,7 +181,7 @@ it('maps a refused admin loopback connection to ATC_DAEMON_NOT_RUNNING', async (
     fetch: request,
   })
   await expect(client.snapshot()).rejects.toMatchObject(
-    new AtcError('ATC_DAEMON_NOT_RUNNING', 'Atomic Server is not running for this data folder.', {
+    new AtcError('ATC_DAEMON_NOT_RUNNING', 'Eitny Server is not running for this data folder.', {
       details: tmp.paths.dataFolder,
       hint: 'start it with `atc start`',
     })

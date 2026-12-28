@@ -31,7 +31,7 @@ it.each([false, true])(
     const s = state(downloading),
       frame = workspaceFrame(s, 60, 20, 0)
     const shown = frame.cells.map((row) => row.map((cell) => cell.char).join('')).join('\n')
-    expect(shown).toContain('ATOMIC SERVER')
+    expect(shown).toContain('EITNY SERVER')
     expect(shown).toContain('Running')
     expect(shown).not.toContain('Expand to at least')
     expect(brandHeaderRows(60, 20)).toBe(3)

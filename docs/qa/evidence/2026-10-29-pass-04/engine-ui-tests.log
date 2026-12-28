@@ -1,5 +1,5 @@
 
-> @atomicbot-ai/atc-admin-ui@0.1.0 test
+> @eitnyai/atc-admin-ui@0.1.0 test
 > vitest run src/workspace/library/engines/EngineSettings.test.tsx src/workspace/library/engines/EngineBuilds.test.tsx src/workspace/library/engines/use-engine-settings-data.test.tsx src/workspace/chat/ChatModelPicker.test.tsx
 
 

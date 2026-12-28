@@ -6,12 +6,10 @@ import { panel } from '../draw/cards.js'
 import { navigationRow } from '../draw/controls.js'
 
 export const SUPPORT_LINKS = [
-  { id: 'support:email', label: '[@] Email support', url: 'mailto:support@atomic.chat' },
-  { id: 'support:discord', label: '[#] Discord', url: 'https://discord.com/invite/FTk2MvZwJH' },
   {
     id: 'support:github',
     label: '[+] New GitHub issue',
-    url: 'https://github.com/AtomicBot-ai/Atomic-Chat/issues/new',
+    url: 'https://github.com/EitnyAi/EitnyServer/issues/new',
   },
 ] as const
 

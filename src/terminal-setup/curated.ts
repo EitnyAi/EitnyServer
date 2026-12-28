@@ -16,7 +16,7 @@ interface StaffPick {
 }
 export function staffPicks(raw: unknown): HubRepository[] {
   const picks = (raw as { picks?: StaffPick[] } | null)?.picks
-  if (!Array.isArray(picks)) throw new Error('Atomic Chat’s model catalog could not be read.')
+  if (!Array.isArray(picks)) throw new Error('EitnyChat’s model catalog could not be read.')
   const rows = picks
     .filter(
       (p) =>
@@ -34,7 +34,7 @@ export function staffPicks(raw: unknown): HubRepository[] {
       ...(typeof p.title === 'string' ? { title: p.title } : {}),
       ...(typeof p.summary === 'string' ? { summary: p.summary } : {}),
     }))
-  if (!rows.length) throw new Error('Atomic Chat’s model catalog is empty.')
+  if (!rows.length) throw new Error('EitnyChat’s model catalog is empty.')
   return rows
 }
 export function rankModels(rows: HubRepository[], query: string): HubRepository[] {

@@ -124,7 +124,7 @@ describe('LiteRT-LM in the admin', () => {
     expect(execute).toHaveBeenCalledWith('models.search', { engine: 'litert-lm', query: '' })
     expect(await screen.findByText('Gemma 4 E4B', { selector: 'strong' })).toBeInTheDocument()
     await userEvent.click(screen.getByText('gemma-4-E2B-it-litert-lm', { selector: 'strong' }))
-    expect(screen.getByText('A Hugging Face model: not verified by Atomic Chat.')).toBeInTheDocument()
+    expect(screen.getByText('A Hugging Face model: not verified by EitnyChat.')).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: /GPU.*Ready/ })).toBeChecked()
     await userEvent.click(screen.getByRole('radio', { name: /NPU intel-lnl.*Needs preparation/ }))
     await userEvent.click(screen.getByRole('button', { name: 'Prepare accelerator' }))

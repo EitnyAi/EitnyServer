@@ -84,10 +84,10 @@ describe('trustOf', () => {
 
   it.each([
     [
-      'Valid\r\nCN=Atomic Chat, O=Atomic\r\n',
-      { kind: 'authenticode', valid: true, subject: 'CN=Atomic Chat, O=Atomic' },
+      'Valid\r\nCN=EitnyChat, O=Atomic\r\n',
+      { kind: 'authenticode', valid: true, subject: 'CN=EitnyChat, O=Atomic' },
     ],
-    ['HashMismatch\r\nCN=Atomic Chat\r\n', { kind: 'authenticode', valid: false, subject: 'CN=Atomic Chat' }],
+    ['HashMismatch\r\nCN=EitnyChat\r\n', { kind: 'authenticode', valid: false, subject: 'CN=EitnyChat' }],
     ['NotSigned\r\n\r\n', { kind: 'unsigned' }],
   ])('reads Authenticode %j', async (stdout, trust) => {
     expect(

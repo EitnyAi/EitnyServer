@@ -22,7 +22,7 @@ export function serviceFailure(error: unknown): never {
     if (error.is('limit_reached'))
       throw new AtcError('ATC_USAGE', 'The account has reached its limit of computers or devices.')
     if (error.is('not_signed_in') || error.is('invalid_grant'))
-      throw new AtcError('ATC_ACCOUNT_REQUIRED', 'This server is not signed in to an Atomic Chat account.', {
+      throw new AtcError('ATC_ACCOUNT_REQUIRED', 'This server is not signed in to an EitnyChat account.', {
         hint: 'Sign in with atc login.',
       })
     throw new AtcError('ATC_ACCOUNT_UNAVAILABLE', 'The account service refused the request.', {

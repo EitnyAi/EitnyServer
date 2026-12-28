@@ -4,7 +4,7 @@
 - **Priority:** P2.
 - **First observed:** [2026-10-29, pass 01](../sessions/2026-10-29-pass-01.md).
 - **Reproduction evidence:** confirmed twice during actual model download.
-- **Environment:** Atomic Server 0.2.8, core 0.19.1, product commit `41cc1f776e31`, admin build `8c7fb29570b81ff1`; macOS 26.6.2 arm64, Apple M4 Max, 48 GiB; Codex in-app browser.
+- **Environment:** Eitny Server 0.2.8, core 0.19.1, product commit `41cc1f776e31`, admin build `8c7fb29570b81ff1`; macOS 26.6.2 arm64, Apple M4 Max, 48 GiB; Codex in-app browser.
 
 ## Reproduce
 

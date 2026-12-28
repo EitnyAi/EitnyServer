@@ -121,7 +121,7 @@ describe('foundrySearch', () => {
         {
           id: 'qwen2.5-7b',
           name: 'Qwen2.5 7B',
-          description: 'Checked by Atomic Chat.',
+          description: 'Checked by EitnyChat.',
           task: 'chat',
           license: 'apache-2.0',
           context_length: 32768,

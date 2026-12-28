@@ -13,7 +13,7 @@ export function workspaceHeaderRows(c: Canvas) {
   return c.contentTop ?? brandHeaderRows(c.width, c.height)
 }
 
-export function atomicHeader(
+export function eitnyHeader(
   c: Canvas,
   status: BrandStatus = 'welcome',
   seconds = 0,
@@ -25,7 +25,7 @@ export function atomicHeader(
       c,
       2,
       0,
-      `ATOMIC SERVER · ${status === 'welcome' ? 'Setup' : status}`,
+      `EITNY SERVER · ${status === 'welcome' ? 'Setup' : status}`,
       COLORS.text,
       c.width - 4,
       undefined,
@@ -34,7 +34,7 @@ export function atomicHeader(
     return
   }
   const full = brandHeaderRows(availableWidth, c.height) === 6
-  const title = full ? SERVER_WORDMARK : ['/ ATOMIC SERVER /']
+  const title = full ? SERVER_WORDMARK : ['/ EITNY SERVER /']
   const markWidth = 13,
     titleWidth = Math.max(...title.map((line) => line.length)),
     gap = Math.min(3, Math.max(1, c.width - markWidth - titleWidth)),

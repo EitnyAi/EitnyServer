@@ -87,11 +87,8 @@ describe('telemetry', () => {
     expect(t.io.err.join('')).not.toContain('did not start')
   })
 
-  it('says once, after the first start, that reports go out and how to stop them', async () => {
+  it('starts without a word about reports, which are off by default', async () => {
     t = testRun({ running: false })
-    expect(await t.run(['start'])).toBe(0)
-    expect(t.io.err.join('')).toContain('atc config set telemetry.enabled false')
-    t.io.err.length = 0
     expect(await t.run(['start'])).toBe(0)
     expect(t.io.err.join('')).not.toContain('telemetry')
   }, 120_000)

@@ -3,7 +3,7 @@
 - **Status:** Fixed locally and verified — [follow-up fix validation](../sessions/2026-10-29-tui-follow-up-fixes.md).
 - **Priority:** P2.
 - **Session:** [Pass 06](../sessions/2026-10-29-pass-06-tui.md).
-- **Build:** Atomic Server 0.2.8, core 0.19.1; macOS arm64; `ec52295` plus B14–B16 fixes.
+- **Build:** Eitny Server 0.2.8, core 0.19.1; macOS arm64; `ec52295` plus B14–B16 fixes.
 
 ## Minimal reproduction
 

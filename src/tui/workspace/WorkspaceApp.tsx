@@ -230,7 +230,7 @@ function WorkspaceContent(props: ContentProps) {
   if (!state.ready)
     return (
       <Box>
-        <Text>Opening Atomic Server...</Text>
+        <Text>Opening Eitny Server...</Text>
       </Box>
     )
   return (

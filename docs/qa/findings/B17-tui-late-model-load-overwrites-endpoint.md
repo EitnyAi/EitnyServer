@@ -3,7 +3,7 @@
 - **Status:** Fixed locally and verified — [follow-up fix validation](../sessions/2026-10-29-tui-follow-up-fixes.md).
 - **Priority:** P2.
 - **Session:** [Pass 06](../sessions/2026-10-29-pass-06-tui.md).
-- **Build:** Atomic Server 0.2.8, core 0.19.1; base `ec52295` plus uncommitted B14–B16 fixes, binary SHA-256 `b4bdce187c0e45bd2e51c9889428fc84ec91bbe532d8def6157b9aae45450653`.
+- **Build:** Eitny Server 0.2.8, core 0.19.1; base `ec52295` plus uncommitted B14–B16 fixes, binary SHA-256 `b4bdce187c0e45bd2e51c9889428fc84ec91bbe532d8def6157b9aae45450653`.
 
 ## Minimal reproduction
 

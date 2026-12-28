@@ -31,7 +31,7 @@ it('previews arrows, Home and End without changing the engine until Enter, then 
   expect(picker).toHaveValue('llamacpp-upstream')
   expect(picker).toHaveAttribute('aria-expanded', 'true')
   expect(document.getElementById(picker.getAttribute('aria-activedescendant')!)).toHaveTextContent(
-    'Atomic Prism'
+    'Eitny Prism'
   )
   await userEvent.keyboard('{Home}{ArrowDown}{Enter}')
   expect(picker).toHaveValue('mlx')
@@ -49,7 +49,7 @@ it('supports typeahead, pointer selection and Tab away without committing a high
   await userEvent.keyboard('mlx{Enter}')
   expect(picker).toHaveValue('mlx')
   await userEvent.click(picker)
-  await userEvent.click(screen.getByRole('option', { name: /Atomic Prism/ }))
+  await userEvent.click(screen.getByRole('option', { name: /Eitny Prism/ }))
   expect(picker).toHaveValue('atomic-prism')
   expect(picker).toHaveFocus()
   await userEvent.keyboard('{ArrowDown}{Home}{Tab}')

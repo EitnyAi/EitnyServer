@@ -70,7 +70,7 @@ it('opens only the selected support destination with the system launcher', async
   await activate('help', context)
   const frame = workspaceFrame(state, 90, 32, 0)
   expect(frame.popover?.height).toBe(16)
-  expect(frame.targets.some((t) => t.id === 'support:discord')).toBe(true)
+  expect(frame.targets.some((t) => t.id === 'support:github')).toBe(true)
   for (const link of SUPPORT_LINKS) {
     await activate(link.id, context)
     expect(run).toHaveBeenLastCalledWith({ name: 'open-url', url: link.url })

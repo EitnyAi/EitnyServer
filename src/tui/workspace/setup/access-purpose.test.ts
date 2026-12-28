@@ -78,7 +78,7 @@ it('passes from media directly to server destination cards without opening the c
   t.ctx.update((s) => ({ ...s, firstRun: 'media' }))
   await t.action('first-next')
   expect(shown(t.ctx.get())).not.toContain('Everyday use')
-  expect(shown(t.ctx.get())).toContain('How will you use Atomic Server?')
+  expect(shown(t.ctx.get())).toContain('How will you use Eitny Server?')
   expect(t.ctx.get()).toMatchObject({ firstRun: 'connect', overlay: null, connection: null })
   const frame = workspaceFrame(t.ctx.get(), 80, 24, 0)
   expect(frame.targets.filter((target) => target.id.startsWith('first-connect:'))).toHaveLength(2)

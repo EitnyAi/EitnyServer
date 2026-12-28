@@ -43,7 +43,10 @@ it('reports an actual Ink render failure once through the process owner', async 
     expect(
       await runCli(
         ['tui'],
-        recordingIo({ fetch: request, env: { ATC_SENTRY_DSN: 'https://test@o1.ingest.sentry.io/42' } }),
+        recordingIo({
+          fetch: request,
+          env: { ATC_SENTRY_DSN: 'https://test@o1.ingest.sentry.io/42', ATC_TELEMETRY_ENABLED: 'true' },
+        }),
         { root, paths: tmp.paths, host: fakeHost() }
       )
     ).toBe(1)

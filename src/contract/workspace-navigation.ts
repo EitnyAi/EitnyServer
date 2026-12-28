@@ -99,7 +99,7 @@ export const SETTING_LABELS: Readonly<Record<string, string>> = {
   'proxy.ignoreSsl': 'Skip proxy certificate verification',
   'update.channel': 'Release channel',
   'update.checkOnStart': 'Check for updates on start',
-  'account.enabled': 'Atomic Chat account and device sharing',
+  'account.enabled': 'EitnyChat account and device sharing',
   'telemetry.enabled': 'Send error reports',
   'tui.endpoint': 'Playground endpoint',
   'tui.model': 'Last Playground model',

@@ -13,7 +13,7 @@ import { accountUi, shownAccount } from './account-model.js'
 /** Text beside the QR code needs this many columns; below it the code shows without one. */
 const SIDE = 34
 const INSTRUCTIONS =
-  'In Atomic Chat on your device, add this server: enter the code, scan the QR code or paste the link.'
+  'In EitnyChat on your device, add this server: enter the code, scan the QR code or paste the link.'
 
 let cached = { link: '', rows: [] as string[] }
 /** The QR code's rows, made once per link: a frame is drawn on every key and tick. */

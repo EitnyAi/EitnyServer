@@ -11,7 +11,7 @@ import { canvas, COLORS, text } from './canvas.js'
 import { animatedIntroContour } from './brand-intro-motion.js'
 import { contourSilhouette } from './brand-silhouette.js'
 import { introCanvas } from '../intro/intro-canvas.js'
-import { atomicHeader } from './brand-header.js'
+import { eitnyHeader } from './brand-header.js'
 
 it.each(['large', 'compact', 'small'] as const)(
   'offsets the %s intro shadow while keeping the face and white contour anchored',
@@ -86,7 +86,7 @@ it.each([
   expect(action.y + action.height).toBeLessThanOrEqual(height!)
   expect(intro.cells.flat().some((cell) => cell.color === BRAND_SHADOW)).toBe(true)
   const header = canvas(width!, height!)
-  atomicHeader(header)
+  eitnyHeader(header)
   expect(header.cells.flat().some((cell) => cell.color === BRAND_SHADOW)).toBe(false)
   const still = introCanvas(width!, height!, 0, false, 'Press any key')
   expect(introCanvas(width!, height!, 6.2, false, 'Press any key')).toEqual(still)

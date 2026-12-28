@@ -54,7 +54,7 @@ export function card(
       .forEach((line, i) => text(c, o.x + 2, o.y + 2 + i, line, COLORS.muted, o.width - 4))
   c.targets.push({ id: o.id, x: o.x, y: o.y, width: o.width, height: o.height, hint: o.detail ?? o.title })
 }
-export { atomicHeader } from './brand-header.js'
+export { eitnyHeader } from './brand-header.js'
 
 /** Compact primary actions; destructive confirmations can explicitly request a boxed control. */
 export function actionButton(

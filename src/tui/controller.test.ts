@@ -38,7 +38,7 @@ function start(over: Partial<TuiDeps> = {}): TuiController {
         running = true
         return link
       }
-      throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Atomic Server is not running for this data folder.')
+      throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Eitny Server is not running for this data folder.')
     },
     loadConfig: async () => resolveConfig({ fileText: await readTextFile(paths.configFile), env: {} }),
     runDoctor: async () => [{ id: 'version', title: 'versions', status: 'ok', message: 'fine' }],

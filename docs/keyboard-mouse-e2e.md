@@ -237,7 +237,7 @@ all six cases. Logs are retained in the screenshot prototype's verification fold
 
 The latest comparison continues to use `atomic-chat-ui` at `807b4d9`. Web uses
 the approved Monument entrance and white H3 header; TUI uses the approved Draft D
-ASCII outline. Both entrances are titled Atomic Server. Status eyes are green
+ASCII outline. Both entrances are titled Eitny Server. Status eyes are green
 while running, amber while starting, turquoise X-shaped while stopped, and red with the
 whole mark on error.
 

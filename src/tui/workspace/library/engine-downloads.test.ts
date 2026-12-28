@@ -17,7 +17,7 @@ it('names engine download details and retries failed engine jobs without unsuppo
         id: 'engine',
         taskId: 'engine',
         kind: 'engine',
-        name: 'Atomic Prism',
+        name: 'Eitny Prism',
         stage: 'failed',
         error: 'Network unavailable',
       },
@@ -34,7 +34,7 @@ it('names engine download details and retries failed engine jobs without unsuppo
     } as unknown as WorkspaceController,
   } as ActionContext
   await downloadAction('download-row:0', ctx)
-  expect(state.downloadSelection?.name).toBe('Atomic Prism')
+  expect(state.downloadSelection?.name).toBe('Eitny Prism')
   const view = canvas(100, 32)
   drawDownloadDetail(view, state, state.focus)
   expect(view.targets.map((t) => t.id)).toContain('download-do:retry')

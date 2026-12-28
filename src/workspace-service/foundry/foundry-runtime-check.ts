@@ -70,7 +70,7 @@ export async function checkFoundryRuntime(
       if (compatible === undefined)
         throw new AtcError(
           'ATC_USAGE',
-          `A newer Atomic Chat core is needed to verify the Foundry Local runtime requirement (${minimum} or newer).`
+          `A newer EitnyChat core is needed to verify the Foundry Local runtime requirement (${minimum} or newer).`
         )
       if (!compatible)
         verdict = {

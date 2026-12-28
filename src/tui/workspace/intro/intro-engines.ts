@@ -5,7 +5,7 @@ import { engineName } from '../../../workspace-view/index.js'
 import { computeRowWindow, rowWindowHint } from '../../row-window.js'
 import { canvas, text, button, COLORS, wrapWords } from '../draw/canvas.js'
 import { card } from '../draw/cards.js'
-import { atomicHeader, brandHeaderRows } from '../draw/brand-header.js'
+import { eitnyHeader, brandHeaderRows } from '../draw/brand-header.js'
 
 export function drawIntroEngines(
   columns: number,
@@ -19,7 +19,7 @@ export function drawIntroEngines(
     width = Math.min(72, columns - 4),
     x = Math.floor((columns - width) / 2),
     headingY = brandHeaderRows(columns, rows)
-  atomicHeader(c)
+  eitnyHeader(c)
   text(c, x, headingY, 'Choose your engine', COLORS.accent, width)
   const height = rows >= 30 ? 5 : 3
   const errorLines = wrapWords(error, width)

@@ -32,7 +32,7 @@ export function workspaceTheme(theme: 'light' | 'dark' = 'dark'): CSSProperties 
       focusRing: theme === 'light' ? '#086759' : '#84e1cc',
       onAccent: theme === 'light' ? '#ffffff' : colors.composerInk,
     }).map(([name, value]) => [
-      `--atomic-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`,
+      `--eitny-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`,
       value,
     ])
   ) as CSSProperties

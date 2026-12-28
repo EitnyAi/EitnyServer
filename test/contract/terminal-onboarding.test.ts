@@ -235,7 +235,7 @@ it('walks first-run setup with mouse and keyboard, gates access, and resumes the
     await click('Skip')
     await sees('Image and video models')
     await click('Skip')
-    await sees('How will you use Atomic Server?')
+    await sees('How will you use Eitny Server?')
     expect(terminal.stdout.lastFrame()).not.toContain('Everyday use')
     await sees('Configure an endpoint')
     await click('Configure an endpoint')

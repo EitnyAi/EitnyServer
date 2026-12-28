@@ -12,7 +12,7 @@ export function engineCheckFailed(v: SetupView): boolean {
 /** What each llama.cpp engine is for: descriptions only; which engines exist is the core's answer. */
 const LLAMA: Readonly<Record<string, string>> = {
   'llamacpp-upstream': 'Standard GGUF models',
-  'llamacpp': 'Atomic Chat’s TurboQuant engine',
+  'llamacpp': 'EitnyChat’s TurboQuant engine',
   'atomic-prism': 'Bonsai models',
 }
 export function drawSetupBrowser(
@@ -88,15 +88,7 @@ export function drawSetupBrowser(
       )
     button(c, 'setup-refresh', x, bottom, 'Refresh', 'Retry live engine detection.', focus)
     if (v.engine)
-      button(
-        c,
-        'setup-models',
-        x + 11,
-        bottom,
-        'Choose models >',
-        'Browse Atomic Chat’s model catalog.',
-        focus
-      )
+      button(c, 'setup-models', x + 11, bottom, 'Choose models >', 'Browse EitnyChat’s model catalog.', focus)
     return
   }
   if (v.repository) {

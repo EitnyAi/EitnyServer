@@ -17,7 +17,7 @@ const pull = defineCommand({
 
 const root = defineCommand({
   name: 'atc',
-  summary: 'Atomic Chat server CLI',
+  summary: 'EitnyChat server CLI',
   subcommands: [
     defineCommand({ name: 'serve', summary: 'Serve a model', group: 'server', run: async () => 0 }),
     defineCommand({ name: 'models', summary: 'Manage models', group: 'models', subcommands: [pull] }),

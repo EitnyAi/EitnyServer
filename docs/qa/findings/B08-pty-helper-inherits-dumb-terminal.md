@@ -3,7 +3,7 @@
 - **Status:** Fixed — verified by regression tests in this change. See the [fix validation session](../sessions/2026-10-29-fixes.md).
 - **Priority:** P2 — test infrastructure; not an end-user terminal UI defect.
 - **First observed:** [2026-10-29, pass 02](../sessions/2026-10-29-pass-02.md), during repository validation.
-- **Environment:** macOS 26.6.2 arm64, Node/Vitest, Python pseudo-terminal, built Atomic Server 0.2.8 / core 0.19.1 / build `609ce03db0f1`; parent `TERM=dumb`. Product source is unchanged from the interactive QA build `41cc1f776e31`.
+- **Environment:** macOS 26.6.2 arm64, Node/Vitest, Python pseudo-terminal, built Eitny Server 0.2.8 / core 0.19.1 / build `609ce03db0f1`; parent `TERM=dumb`. Product source is unchanged from the interactive QA build `41cc1f776e31`.
 
 ## Reproduce
 

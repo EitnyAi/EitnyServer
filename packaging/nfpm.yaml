@@ -9,12 +9,12 @@ version: ${VERSION}
 release: '1'
 section: utils
 priority: optional
-maintainer: Atomic Chat <support@atomic.chat>
-vendor: Atomic Chat
-homepage: https://github.com/AtomicBot-ai/atomic-server
+maintainer: Eitny <102955248+joineitny@users.noreply.github.com>
+vendor: EitnyChat
+homepage: https://github.com/EitnyAi/EitnyServer
 license: Apache-2.0
 description: |-
-  Local model server with an OpenAI-compatible API (Atomic Server)
+  Local model server with an OpenAI-compatible API (Eitny Server)
   atc installs an inference engine, pulls a model, serves it over an OpenAI-compatible
   API, and manages it from a terminal UI or a local web admin.
 

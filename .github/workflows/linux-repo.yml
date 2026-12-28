@@ -10,8 +10,6 @@ name: linux-repo
 # Pre-releases, drafts and releases without packages change nothing. The repository is rebuilt from the
 # newest ten published stable releases whichever one triggered it, so any run converges on the same state.
 on:
-  release:
-    types: [published]
   workflow_call:
     inputs:
       tag:
@@ -167,8 +165,8 @@ jobs:
         with:
           pkgname: atc-bin
           pkgbuild: aur/PKGBUILD
-          commit_username: Atomic Chat
-          commit_email: support@atomic.chat
+          commit_username: EitnyChat
+          commit_email: 102955248+joineitny@users.noreply.github.com
           ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
           commit_message: atc ${{ needs.release.outputs.version }}
           # Builds the package from the PKGBUILD (downloads, checksums, package()) before pushing.

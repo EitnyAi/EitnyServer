@@ -127,7 +127,7 @@ export function RemoteAccess({
       {account && openRemoteModels && (
         <SettingsSection
           title="Your devices"
-          description="Devices on your Atomic Chat account pair once and use this server with their own key."
+          description="Devices on your EitnyChat account pair once and use this server with their own key."
         >
           <div className="settings-item">
             <div>

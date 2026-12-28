@@ -22,7 +22,7 @@
   width: 100%;
   height: 100%;
   border-radius: 8px;
-  background: var(--atomic-focus);
+  background: var(--eitny-focus);
   color: var(--ew-text);
   font-weight: 600;
 }

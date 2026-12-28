@@ -1,19 +1,19 @@
-# B05 — Atomic Prism crashes loading tested LFM2/LFM2.5 models on Metal; CPU and upstream work
+# B05 — Eitny Prism crashes loading tested LFM2/LFM2.5 models on Metal; CPU and upstream work
 
 - **Status:** Open — confirmed.
 - **Priority:** P2.
 - **First observed:** [2026-10-29, pass 01](../sessions/2026-10-29-pass-01.md).
 - **Reproduction evidence:** confirmed with a browser load, standalone engine diagnostic and CPU control.
-- **Environment:** Atomic Server 0.2.8, core 0.19.1, product commit `41cc1f776e31`, admin build `8c7fb29570b81ff1`; macOS 26.6.2 arm64, Apple M4 Max, 48 GiB; Codex in-app browser.
+- **Environment:** Eitny Server 0.2.8, core 0.19.1, product commit `41cc1f776e31`, admin build `8c7fb29570b81ff1`; macOS 26.6.2 arm64, Apple M4 Max, 48 GiB; Codex in-app browser.
 
 This is an engine compatibility finding. The failure is isolated to the tested build, model, GPU path and hardware; ownership may be in the engine/core rather than atc.
 
 ## Reproduce
 
-1. Install Atomic Prism prism-b10826-c9c34bc macos-arm64.
+1. Install Eitny Prism prism-b10826-c9c34bc macos-arm64.
 2. Load LiquidAI/LFM2.5-1.2B-Instruct-Q4_K_M with default GPU settings on Apple M4 Max.
 3. Compare the same model on upstream llama.cpp b11946.
-4. In Atomic Prism settings add -ngl 0 and repeat.
+4. In Eitny Prism settings add -ngl 0 and repeat.
 
 ## Expected
 
@@ -50,4 +50,4 @@ No fix applied. A fix needs a linked change and a new verification session befor
 
 ## Fix scope review
 
-The [fix session](../sessions/2026-10-29-fixes.md) leaves this finding open. The assertion occurs inside the Prism Metal backend; Atomic Server already reports the failure and permits retry. Fixing it here would duplicate core/engine compatibility policy or hide the defect behind a CPU fallback. No engine binaries, core pin or compatibility rules were changed.
+The [fix session](../sessions/2026-10-29-fixes.md) leaves this finding open. The assertion occurs inside the Prism Metal backend; Eitny Server already reports the failure and permits retry. Fixing it here would duplicate core/engine compatibility policy or hide the defect behind a CPU fallback. No engine binaries, core pin or compatibility rules were changed.

@@ -44,7 +44,7 @@ const ids = (c: Canvas) => c.targets.map((t) => t.id)
 describe('Account → Overview', () => {
   it('offers both ways to sign in while signed out', () => {
     const c = workspaceFrame(overview(account()), 120, 36, 0)
-    expect(screen(c)).toContain('Atomic Chat account')
+    expect(screen(c)).toContain('EitnyChat account')
     expect(screen(c)).toContain('Not signed in')
     expect(screen(c)).toContain('Email me a code')
     expect(screen(c)).toContain('Sign in on another device')

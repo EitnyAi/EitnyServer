@@ -59,7 +59,7 @@ async function deviceSignIn(ctx: CommandContext) {
 
 export const loginCommand = defineCommand({
   name: 'login',
-  summary: 'Sign this server in to an Atomic Chat account',
+  summary: 'Sign this server in to an EitnyChat account',
   group: 'access',
   description:
     'Without options, shows a code and a link to approve this server from any browser (Google sign-in works there). With --email, sends a one-time code to that address and asks for it. A signed-in server can share its API with the account’s devices: atc remote share on.',
@@ -85,7 +85,7 @@ export const loginCommand = defineCommand({
 
 export const logoutCommand = defineCommand({
   name: 'logout',
-  summary: 'Sign this server out of its Atomic Chat account',
+  summary: 'Sign this server out of its EitnyChat account',
   group: 'access',
   description:
     'Ends this server’s session. Every device that uses this server through the account loses access and must pair again.',
@@ -117,7 +117,7 @@ export const logoutCommand = defineCommand({
 
 export const accountCommand = defineCommand({
   name: 'account',
-  summary: 'Show the Atomic Chat account and the devices that use this server',
+  summary: 'Show the EitnyChat account and the devices that use this server',
   group: 'access',
   run: async (_inv, ctx) => {
     const account = (await execute(ctx, 'account.status')) as WorkspaceAccount

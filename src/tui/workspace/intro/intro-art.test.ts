@@ -14,7 +14,7 @@ it.each([
     expect(line).toMatch(/^[ -~]*$/)
   }
   expect(lines.join('\n')).toContain('Press any key')
-  expect(lines.join('\n')).not.toContain('[ ATOMIC CHAT ]')
+  expect(lines.join('\n')).not.toContain('[ EITNYCHAT ]')
 })
 it('animates the mark and prompt, but holds still with motion disabled', () => {
   expect(introArt(80, 24, 0)).not.toEqual(introArt(80, 24, 1))

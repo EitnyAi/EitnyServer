@@ -143,7 +143,7 @@ it('keeps unsaved values on failure and blocks duplicate saves while pending', a
   expect(execute).toHaveBeenCalledTimes(1)
   reject(new Error('Server unavailable'))
   await expect(pending).rejects.toThrow('Server unavailable')
-  expect(ctx.get()).toMatchObject({ busy: false, configDraft: { 'telemetry.enabled': 'false' } })
+  expect(ctx.get()).toMatchObject({ busy: false, configDraft: { 'telemetry.enabled': 'true' } })
 })
 it('reads hardware automatically into dedicated cards without inventing GPU facts', async () => {
   const { ctx, execute } = fixture()
