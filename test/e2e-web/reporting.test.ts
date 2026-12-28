@@ -9,9 +9,10 @@ beforeAll(async () => {
   collector = await reportCollector()
   session = await adminSession(() => {}, {
     ATC_SENTRY_DSN: collector.dsn,
-    ATC_TELEMETRY_ENABLED: 'true',
     ATC_SENTRY_ENVIRONMENT: 'e2e',
   })
+  // In the config, not the environment: the environment would win over the choices the test makes below.
+  expect(session.atc('config', 'set', 'telemetry.enabled', 'true').code).toBe(0)
 })
 afterAll(async () => {
   await session?.close()
