@@ -132,8 +132,8 @@ GitHub's OIDC tokens for `repo:EitnyAi/EitnyServer:environment:codesign` (a fede
 and holds Key Vault Crypto User and Key Vault Certificate User on the vault; renaming the repository or
 the environment breaks that subject. The `SM_*` secrets of the former DigiCert KeyLocker signing are no
 longer read. A missing secret or variable fails the run. Only a run by hand on a branch with
-`allow_unsigned` skips signing; its draft is never published. Actions are pinned to commits; Dependabot
-(`.github/dependabot.yml`) moves them.
+`allow_unsigned` skips signing; its draft is never published. Actions are pinned to commits and
+moved by hand; Dependabot is off.
 
 ## Assets
 
