@@ -211,9 +211,12 @@ describe('readmeInstallBlock', () => {
     expect(readmeInstallBlock(readme, 'apt')).toBe('sudo apt install atc\n')
   })
 
-  it.each(['apt', 'dnf'])('README.md gives no %s instructions while Eitny has no package repository', (name) => {
-    expect(() => readmeInstallBlock(readFileSync('README.md', 'utf8'), name)).toThrow(
-      `no <!-- install:${name} -->`
-    )
-  })
+  it.each(['apt', 'dnf'])(
+    'README.md gives no %s instructions while Eitny has no package repository',
+    (name) => {
+      expect(() => readmeInstallBlock(readFileSync('README.md', 'utf8'), name)).toThrow(
+        `no <!-- install:${name} -->`
+      )
+    }
+  )
 })
