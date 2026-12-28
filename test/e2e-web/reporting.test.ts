@@ -7,7 +7,11 @@ let collector: Awaited<ReturnType<typeof reportCollector>>
 let session: AdminSession
 beforeAll(async () => {
   collector = await reportCollector()
-  session = await adminSession(() => {}, { ATC_SENTRY_DSN: collector.dsn, ATC_SENTRY_ENVIRONMENT: 'e2e' })
+  session = await adminSession(() => {}, {
+    ATC_SENTRY_DSN: collector.dsn,
+    ATC_TELEMETRY_ENABLED: 'true',
+    ATC_SENTRY_ENVIRONMENT: 'e2e',
+  })
 })
 afterAll(async () => {
   await session?.close()

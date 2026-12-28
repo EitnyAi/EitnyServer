@@ -24,6 +24,7 @@ it('reports absence and refuses control without sending expected failures to Sen
       env: {
         ...process.env,
         ATC_SENTRY_DSN: collector.dsn,
+        ATC_TELEMETRY_ENABLED: 'true',
         ATC_SENTRY_ENVIRONMENT: 'e2e',
         DO_NOT_TRACK: '0',
         ATOMIC_CORE_TELEMETRY: '1',

@@ -27,6 +27,7 @@ beforeAll(async () => {
     ATOMIC_CORE_MANAGED_ROOT: join(scratch, 'managed'),
     HF_ENDPOINT: await hf.start(),
     ATC_SENTRY_DSN: collector.dsn,
+    ATC_TELEMETRY_ENABLED: 'true',
     ATC_SENTRY_ENVIRONMENT: 'e2e',
   }
   const started = await run('start', '--admin-port', '0')

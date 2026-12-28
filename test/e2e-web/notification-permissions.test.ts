@@ -10,6 +10,7 @@ beforeAll(async () => {
   collector = await reportCollector()
   session = await adminSession(seedInterruptedSetup, {
     ATC_SENTRY_DSN: collector.dsn,
+    ATC_TELEMETRY_ENABLED: 'true',
     ATC_SENTRY_ENVIRONMENT: 'e2e',
   })
 })

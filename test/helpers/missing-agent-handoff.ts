@@ -35,6 +35,7 @@ export async function missingAgentHandoff(command: string[], env: NodeJS.Process
         PATH: bin,
         TERM: 'xterm-256color',
         ATC_SENTRY_DSN: collector.dsn,
+        ATC_TELEMETRY_ENABLED: 'true',
         ATC_SENTRY_ENVIRONMENT: 'e2e',
         DO_NOT_TRACK: '0',
         ATOMIC_CORE_TELEMETRY: '1',

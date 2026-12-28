@@ -24,6 +24,7 @@ function run(name: string, extra: NodeJS.ProcessEnv = {}) {
       env: {
         ...process.env,
         ATC_SENTRY_DSN: collector.dsn,
+        ATC_TELEMETRY_ENABLED: 'true',
         ATC_SENTRY_ENVIRONMENT: 'e2e',
         ATC_GITHUB_API: collector.base,
         ...extra,
@@ -56,6 +57,7 @@ it('returns a source-tree update refusal without sending a Sentry event', async 
       env: {
         ...process.env,
         ATC_SENTRY_DSN: collector.dsn,
+        ATC_TELEMETRY_ENABLED: 'true',
         ATC_SENTRY_ENVIRONMENT: 'e2e',
         ATC_GITHUB_API: collector.base,
         DO_NOT_TRACK: '0',

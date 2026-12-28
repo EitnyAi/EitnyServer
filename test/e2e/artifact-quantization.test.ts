@@ -20,6 +20,7 @@ it('refuses unknown media quantizations locally but reports a broken catalog in 
   const env = {
     ...process.env,
     ATC_SENTRY_DSN: collector.dsn,
+    ATC_TELEMETRY_ENABLED: 'true',
     ATC_SENTRY_ENVIRONMENT: 'e2e',
     DO_NOT_TRACK: '0',
     ATOMIC_CORE_TELEMETRY: '1',

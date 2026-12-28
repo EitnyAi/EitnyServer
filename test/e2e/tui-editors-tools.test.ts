@@ -50,6 +50,7 @@ describe.skipIf(process.platform === 'win32' || !hasPython())('terminal editors 
       ...env,
       TERM: 'xterm-256color',
       ATC_SENTRY_DSN: collector.dsn,
+      ATC_TELEMETRY_ENABLED: 'true',
       ATC_SENTRY_ENVIRONMENT: 'e2e',
       DO_NOT_TRACK: '0',
       ATOMIC_CORE_TELEMETRY: '1',

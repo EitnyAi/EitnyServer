@@ -103,6 +103,7 @@ it('pins the plan across catalog drift and installs verified files using the ser
   f.definition.sources[0]!.revision = 'b'.repeat(40)
   await f.save()
   await f.service.execute('fastflowlm.install', { request_id: 'install', plan_digest: plan.digest })
+  // Checking the files takes longer than the default second on a slow runner.
   await vi.waitFor(async () => {
     const job = (await f.service.snapshot()).setups.find((v) => (v as { id?: string }).id === 'install') as {
       stage: string
@@ -110,7 +111,7 @@ it('pins the plan across catalog drift and installs verified files using the ser
     }
     if (job?.stage === 'failed') throw new Error(job.error)
     expect(job?.stage).toBe('ready')
-  })
+  }, 15_000)
   const [installed] = await new FastFlowLmRegistry(f.paths.layout).list()
   expect(installed?.yml.fastflowlm.sources[0]?.revision).toBe('a'.repeat(40))
   expect(f.request.mock.calls.every(([url]) => String(url).includes('a'.repeat(40)))).toBe(true)
